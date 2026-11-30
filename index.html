@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manakkumar Parmar — Physicist</title>
+<meta name="description" content="Manakkumar Parmar — PhD student in the Quantum Information and Computation group at the Harish-Chandra Research Institute. Previously hadron spectroscopy and heavy-meson decays.">
+<meta property="og:title" content="Manakkumar Parmar — Physicist">
+<meta property="og:description" content="PhD student, Quantum Information & Computation, Harish-Chandra Research Institute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23b0172f'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'>MP</text></svg>">
+<style>
+:root{
+  --bg:#fbfaf7; --paper:#ffffff; --ink:#1c1b19; --muted:#6b6862; --line:#e7e3dc;
+  --red:#b0172f; --red-soft:#f6e7e9;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a.link{color:var(--red);border-bottom:1px solid transparent;transition:border-color .2s}
+a.link:hover{border-color:var(--red)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.01em}
+.brand span{color:var(--red)}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav a{font-size:13.5px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;transition:color .2s}
+nav a:hover{color:var(--red)}
+.menu-btn{display:none;background:none;border:0;font-size:22px;cursor:pointer;color:var(--ink)}
+
+/* hero */
+.hero{padding:96px 0 72px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1fr 220px;gap:56px;align-items:center}
+.eyebrow{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);font-weight:600;margin:0 0 18px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,6vw,70px);line-height:1.04;margin:0 0 22px;letter-spacing:-.01em}
+.lede{font-size:18.5px;color:#3d3b37;max-width:600px;margin:0 0 30px}
+.lede em{font-family:var(--serif);font-size:21px;font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:var(--paper);transition:all .2s}
+.chip:hover{border-color:var(--red);color:var(--red)}
+.chip.primary{background:var(--red);border-color:var(--red);color:#fff}
+.chip.primary:hover{background:#951227;color:#fff}
+.monogram{width:220px;height:220px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:var(--paper);position:relative}
+.monogram::after{content:"";position:absolute;inset:10px;border-radius:50%;border:1px solid var(--red);opacity:.35}
+.monogram b{font-family:var(--serif);font-weight:500;font-size:78px;letter-spacing:.02em}
+.monogram b i{color:var(--red);font-style:normal}
+
+/* sections */
+section{padding:80px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:220px 1fr;gap:48px}
+.sec-label{position:relative}
+.sec-label .num{font-family:var(--serif);color:var(--red);font-size:18px;font-style:italic}
+h2{font-family:var(--serif);font-weight:500;font-size:36px;line-height:1.1;margin:4px 0 0}
+.sec-label::after{content:"";display:block;width:36px;height:2px;background:var(--red);margin-top:18px}
+.prose p{margin:0 0 16px;color:#34322e;font-size:17px}
+.prose p:last-child{margin-bottom:0}
+
+.interests{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
+.interest{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--red);padding:14px 18px;font-size:15px;font-weight:500}
+.interest small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+
+/* stats */
+.stats{display:flex;gap:40px;margin:0 0 34px;flex-wrap:wrap}
+.stat b{display:block;font-family:var(--serif);font-size:42px;font-weight:500;line-height:1;color:var(--ink)}
+.stat span{font-size:12.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+/* publications */
+.pubs{list-style:none;margin:0;padding:0;counter-reset:p}
+.pub{position:relative;padding:22px 0 22px 50px;border-top:1px solid var(--line)}
+.pub:first-child{border-top:0;padding-top:4px}
+.pub::before{counter-increment:p;content:counter(p,decimal-leading-zero);position:absolute;left:0;top:24px;font-family:var(--serif);font-style:italic;color:var(--red);font-size:18px}
+.pub:first-child::before{top:6px}
+.pub h3{font-family:var(--serif);font-weight:600;font-size:21.5px;line-height:1.3;margin:0 0 6px}
+.authors{font-size:14.5px;color:#4a4843;margin:0}
+.authors .me{color:var(--ink);font-weight:600;border-bottom:1.5px solid var(--red)}
+.venue{font-size:14.5px;color:var(--muted);font-style:italic;margin:2px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font-size:12px;font-weight:500;letter-spacing:.03em;padding:3px 10px;border-radius:4px;border:1px solid var(--line);background:var(--paper);color:#3d3b37;transition:all .2s}
+a.tag:hover{border-color:var(--red);color:var(--red)}
+.tag.cite{background:var(--red-soft);border-color:transparent;color:var(--red)}
+.tag.new{background:var(--red);border-color:var(--red);color:#fff}
+.subhead{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:44px 0 6px}
+.subhead:first-of-type{margin-top:0}
+.ov{display:inline-block;border-top:1.4px solid currentColor;line-height:1;padding-top:1px;margin:0 1px}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0}
+.tl>li{display:grid;grid-template-columns:130px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+.tl>li:first-child{border-top:0;padding-top:0}
+.tl .when{font-size:13.5px;color:var(--red);font-weight:500;padding-top:3px}
+.tl h4{margin:0;font-size:16.5px;font-weight:600}
+.tl p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.tl ul{margin:8px 0 0;padding-left:18px;color:#4a4843;font-size:14.5px}
+
+/* cards */
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);padding:22px 24px;transition:border-color .2s, transform .2s}
+.card:hover{border-color:#d9b9be;transform:translateY(-2px)}
+.card h4{margin:0 0 4px;font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.25}
+.card .sub{font-size:13.5px;color:var(--muted);font-style:italic;margin:0 0 10px}
+.card ul{margin:0;padding-left:18px;font-size:14.5px;color:#4a4843}
+.card a.more{display:inline-block;margin-top:12px;font-size:13px;color:var(--red);font-weight:500}
+
+.honours{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.honour{background:var(--paper);border:1px solid var(--line);padding:24px;text-align:left}
+.honour b{font-family:var(--serif);font-size:44px;font-weight:500;color:var(--red);line-height:1;display:block}
+.honour span{display:block;font-weight:600;margin-top:10px;font-size:15px}
+.honour small{color:var(--muted);font-size:13.5px}
+
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.cols h5{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 10px;font-weight:600}
+.cols ul{list-style:none;margin:0;padding:0;font-size:15px;color:#3d3b37}
+.cols li{padding:5px 0;border-bottom:1px dashed var(--line)}
+
+/* contact */
+.contact{background:var(--paper)}
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.contact a.row{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border:1px solid var(--line);background:var(--bg);transition:all .2s;font-size:15px}
+.contact a.row:hover{border-color:var(--red)}
+.contact a.row span{color:var(--muted);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+.contact a.row:hover span{color:var(--red)}
+
+footer{padding:34px 0;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer i{color:var(--red);font-style:normal}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease, transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:860px){
+  .hero{padding:64px 0 52px}
+  .hero .wrap{grid-template-columns:1fr}
+  .monogram{display:none}
+  .sec-head{grid-template-columns:1fr;gap:26px}
+  .interests,.grid2,.contact-grid{grid-template-columns:1fr}
+  .honours,.cols{grid-template-columns:1fr}
+  .tl>li{grid-template-columns:1fr;gap:4px}
+  nav ul{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 28px}
+  nav ul.open{display:flex}
+  nav li a{display:block;padding:12px 0}
+  .menu-btn{display:block}
+  section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand">M. Parmar<span>.</span></a>
+    <nav>
+      <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+      <ul id="menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">PhD Student · Quantum Information &amp; Computation</p>
+        <h1>Manakkumar<br>Parmar</h1>
+        <p class="lede">Physicist at the <strong>Harish-Chandra Research Institute</strong>, Prayagraj. Formerly working on hadron spectroscopy and heavy-meson decays; now exploring <em>qubits, entanglement and open quantum systems.</em></p>
+        <div class="chips">
+          <a class="chip primary" href="#publications">View publications</a>
+          <a class="chip" href="https://inspirehep.net/authors/3098321" target="_blank" rel="noopener">INSPIRE-HEP</a>
+          <a class="chip" href="https://orcid.org/0000-0003-2755-6992" target="_blank" rel="noopener">ORCID</a>
+          <a class="chip" href="https://scholar.google.com/citations?user=liEtN5MAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        </div>
+      </div>
+      <div class="monogram" aria-hidden="true"><b>M<i>P</i></b></div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap sec-head reveal">
+      <div class="sec-label"><span class="num">i.</span><h2>About</h2></div>
+      <div>
+        <div class="prose">
+          <p>My research journey began in high-energy physics, where I worked on hadron spectroscopy and strongly interacting systems — trying to understand particles that refuse to be seen alone and always show up in groups.</p>
+          <p>Curiosity about other directions in physics brought me to the Harish-Chandra Research Institute (HRI), where I have joined the Quantum Information and Computation (QIC) group. These days I am happily wandering through the world of qubits, entanglement and quantum weirdness, where a bit can be both 0 and 1 and nobody seems too bothered about it. I haven't planted my flag on a specific problem yet — I'm still figuring out which quantum rabbit hole to jump into.</p>
+        </div>
+        <div class="interests">
+          <div class="interest">Quantum Thermodynamics<small>Current interest</small></div>
+          <div class="interest">Quantum Information<small>Current interest</small></div>
+          <div class="interest">Open Quantum Systems<small>Current interest</small></div>
+          <div class="interest">High-Energy Phenomenology<small>Hadron spectroscopy &amp; heavy-meson decays</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="wrap sec-head reveal">
+      <div class="sec-label"><span class="num">ii.</span><h2>Publications</h2></div>
+      <div>
+        <div class="stats">
+          <div class="stat"><b>6</b><span>Papers</span></div>
+          <div class="stat"><b>19</b><span>Citations</span></div>
+          <div class="stat"><b>3</b><span>Journals</span></div>
+        </div>
+
+        <p class="subhead">Journal articles</p>
+        <ol class="pubs">
+          <li class="pub">
+            <h3>Mass Dependence of Transition Form Factors and Decay Observables in B<sub>c</sub> → η<sub>c</sub> and B<sub>c</sub> → J/ψ Decays</h3>
+            <p class="authors">S. Verma, <span class="me">M. Parmar</span>, A. K. Rai</p>
+            <p class="venue">Accepted in International Journal of Modern Physics A · 2026</p>
+            <div class="tags">
+              <span class="tag new">New</span>
+              <a class="tag" href="https://arxiv.org/abs/2611.36433" target="_blank" rel="noopener">arXiv:2611.36433</a>
+              <a class="tag" href="https://inspirehep.net/literature/3234538" target="_blank" rel="noopener">INSPIRE</a>
+            </div>
+          </li>
+          <li class="pub">
+            <h3>Exploring beauty bound states: mass spectra and decay dynamics of B mesons and bqq̄q̄ tetraquarks</h3>
+            <p class="authors">C. Lodha, <span class="me">M. Parmar</span>, A. K. Rai</p>
+            <p class="venue">Eur. Phys. J. Plus <strong>141</strong> (2026) 453</p>
+            <div class="tags">
+              <a class="tag" href="https://doi.org/10.1140/epjp/s13360-026-07724-3" target="_blank" rel="noopener">DOI</a>
+              <a class="tag" href="https://inspirehep.net/literature/3150415" target="_blank" rel="noopener">INSPIRE</a>
+              <span class="tag cite">7 citations</span>
+            </div>
+          </li>
+          <li class="pub">
+            <h3>Sensitivity of two-body non-leptonic branching fractions to theoretical mass variations in heavy–light mesons</h3>
+            <p class="authors"><span class="me">M. Parmar</span>, A. K. Rai</p>
+            <p class="venue">Int. J. Mod. Phys. A <strong>41</strong> (2026) 2650080</p>
+            <div class="tags">
+              <a class="tag" href="https://arxiv.org/abs/2603.29767" target="_blank" rel="noopener">arXiv:2603.29767</a>
+              <a class="tag" href="https://doi.org/10.1142/S0217751X26500806" target="_blank" rel="noopener">DOI</a>
+              <a class="tag" href="https://inspirehep.net/literature/3137709" target="_blank" rel="noopener">INSPIRE</a>
+              <span class="tag cite">1 citation</span>
+            </div>
+          </li>
+          <li class="pub">
+            <h3>Exploring charm bound states: Mass spectra and decay dynamics of D mesons and cqq̄q̄ tetraquarks</h3>
+            <p class="authors">C. Lodha, <span class="me">M. Parmar</span>, A. K. Rai</p>
+            <p class="venue">Int. J. Mod. Phys. A <strong>40</strong> (2025) 2550125</p>
+            <div class="tags">
+              <a class="tag" href="https://arxiv.org/abs/2505.22393" target="_blank" rel="noopener">arXiv:2505.22393</a>
+              <a class="tag" href="https://doi.org/10.1142/S0217751X25501258" target="_blank" rel="noopener">DOI</a>
+              <a class="tag" href="https://inspirehep.net/literature/2926371" target="_blank" rel="noopener">INSPIRE</a>
+              <span class="tag cite">11 citations</span>
+            </div>
+          </li>
+        </ol>
+
+        <p class="subhead">Conference proceedings</p>
+        <ol class="pubs" style="counter-reset:p 4">
+          <li class="pub">
+            <h3>Two body non-leptonic decays of B and B<sub>s</sub> mesons</h3>
+            <p class="authors"><span class="me">M. Parmar</span>, A. K. Rai</p>
+            <p class="venue">EPJ Web Conf. <strong>356</strong> (2026) 02020 · 5th Int. Conf. on Condensed Matter &amp; Applied Physics (ICC 2025)</p>
+            <div class="tags">
+              <a class="tag" href="https://doi.org/10.1051/epjconf/202635602020" target="_blank" rel="noopener">DOI</a>
+              <a class="tag" href="https://inspirehep.net/literature/3126687" target="_blank" rel="noopener">INSPIRE</a>
+            </div>
+          </li>
+          <li class="pub">
+            <h3>D, D<sub>s</sub>, B and B<sub>s</sub> Meson Decays in the Factorization Framework</h3>
+            <p class="authors"><span class="me">M. Parmar</span>, A. K. Rai</p>
+            <p class="venue">DAE Symp. Nucl. Phys. <strong>69</strong> (2026) 869–870 · Poster, 69th DAE Symposium on Nuclear Physics, NIT Jalandhar</p>
+            <div class="tags">
+              <a class="tag" href="https://inspirehep.net/literature/3114866" target="_blank" rel="noopener">INSPIRE</a>
+            </div>
+          </li>
+        </ol>
+
+        <p class="subhead">Presentations</p>
+        <ul class="tl">
+          <li><span class="when">Dec 2025</span><div><h4>Poster — 69th DAE Symposium on Nuclear Physics</h4><p>NIT Jalandhar · D, D<sub>s</sub>, B and B<sub>s</sub> meson decays in the factorization framework</p></div></li>
+          <li><span class="when">Dec 2025</span><div><h4>Contribution — ICC 2025</h4><p>5th International Conference on Condensed Matter &amp; Applied Physics · Two-body nonleptonic decays of B and B<sub>s</sub> mesons</p></div></li>
+          <li><span class="when">Sep 2025</span><div><h4>Poster — Hot QCD Matter (Series 3)</h4><p>IIT Bhilai, Durg, Chhattisgarh · Two-body nonleptonic decays of D, D<sub>s</sub>, B and B<sub>s</sub> mesons in the factorization approach: theoretical predictions for heavy-ion physics applications</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap sec-head reveal">
+      <div class="sec-label"><span class="num">iii.</span><h2>Education &amp; Honours</h2></div>
+      <div>
+        <ul class="tl">
+          <li><span class="when">2026 — present</span><div><h4>Ph.D. in Physics</h4><p>Harish-Chandra Research Institute (HRI), Prayagraj · Quantum Information &amp; Computation group</p></div></li>
+          <li><span class="when">2025 — 2026</span><div><h4>Ph.D. research (Physics)</h4><p>Sardar Vallabhbhai National Institute of Technology (SVNIT), Surat</p></div></li>
+          <li><span class="when">2020 — 2025</span><div><h4>Integrated M.Sc. Physics</h4><p>SVNIT, Surat, Gujarat · CGPA 9.00 / 10.00</p></div></li>
+          <li><span class="when">Jul 2023</span><div><h4>Summer Research Internship (SRIP-2023)</h4><p>Charotar University of Science and Technology (CHARUSAT), Anand · Reissner–Nordström geometry around a charged black hole</p>
+            <ul><li>Solved the Einstein field equations for a charged black hole</li><li>Discussed scalar-field corrections</li></ul></div></li>
+        </ul>
+
+        <p class="subhead" style="margin-top:44px">National examinations</p>
+        <div class="honours">
+          <div class="honour"><b>41</b><span>CSIR-UGC NET JRF</span><small>All India Rank · Physical Sciences · Dec 2025</small></div>
+          <div class="honour"><b>81</b><span>CSIR-UGC NET</span><small>All India Rank · Physical Sciences · Dec 2024</small></div>
+          <div class="honour"><b>114</b><span>GATE Physics</span><small>All India Rank · 2024</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap sec-head reveal">
+      <div class="sec-label"><span class="num">iv.</span><h2>Projects</h2></div>
+      <div class="grid2">
+        <div class="card">
+          <h4>Two-Body Non-Leptonic Decays of D, D<sub>s</sub>, B and B<sub>s</sub> Mesons</h4>
+          <p class="sub">Branching fractions in the factorization approach</p>
+          <ul><li>Wrote Mathematica code to compute branching fractions</li><li>Tested the range of applicability of factorization</li></ul>
+        </div>
+        <div class="card">
+          <h4>Basic String Theory</h4>
+          <p class="sub">Higher-dimensional generalisations of familiar concepts</p>
+          <ul><li>Square well and electromagnetism in higher dimensions</li><li>Gravitational constant in higher dimensions via Planck units</li></ul>
+        </div>
+        <div class="card">
+          <h4>Physics and Symmetry</h4>
+          <p class="sub">How symmetries connect to physical laws</p>
+          <ul><li>Fundamentals of group theory</li><li>Klein–Gordon, Dirac and Proca equations from symmetry</li></ul>
+        </div>
+        <div class="card">
+          <h4>Schwarzschild Metric</h4>
+          <p class="sub">Spacetime geometry around a black hole</p>
+          <ul><li>Solved the Einstein field equations</li><li>Black-hole geometry via Penrose diagrams</li><li>Equilibrium position of a massless particle</li></ul>
+        </div>
+        <div class="card">
+          <h4>Reissner–Nordström Metric</h4>
+          <p class="sub">Geometry around a charged black hole · SRIP-2023</p>
+          <ul><li>Einstein field equations for a charged black hole</li><li>Scalar-field corrections</li></ul>
+        </div>
+        <div class="card">
+          <h4>The Hubble Constant</h4>
+          <p class="sub">Methods of measurement and the Hubble tension</p>
+          <ul><li>Different methods to measure H<sub>0</sub></li><li>The discrepancy between measurements</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="more">
+    <div class="wrap sec-head reveal">
+      <div class="sec-label"><span class="num">v.</span><h2>Beyond Research</h2></div>
+      <div class="cols">
+        <div>
+          <h5>Skills</h5>
+          <ul><li>Python</li><li>Wolfram Mathematica</li><li>LaTeX</li><li>MATLAB</li><li>Jupyter · OriginLab</li></ul>
+        </div>
+        <div>
+          <h5>Selected coursework (NPTEL)</h5>
+          <ul><li>QM in the Relativistic Regime — IISc</li><li>Group Theory Methods in Physics — IIT Bombay</li><li>Accelerator Physics — IIT Bombay</li><li>Matrix Analysis — IIT Roorkee</li><li>Geometry of Curves &amp; Surfaces — IIT Kanpur</li></ul>
+        </div>
+        <div>
+          <h5>Service</h5>
+          <ul><li>Edignite NGO — Head, Content Writing (2022–)</li><li>Vigilance Awareness Week, SVNIT — Coordinator</li><li>Class Representative, SVNIT (2021–22)</li></ul>
+          <h5 style="margin-top:22px">Languages</h5>
+          <ul><li>Gujarati · Hindi · English</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap sec-head reveal">
+      <div class="sec-label"><span class="num">vi.</span><h2>Contact</h2></div>
+      <div>
+        <p class="prose" style="margin:0 0 24px;color:#34322e;font-size:17px">Happy to talk physics, collaborations, or rabbit holes worth jumping into.</p>
+        <div class="contact-grid">
+          <a class="row" href="mailto:parmarmg_pphd26@hri.res.in">parmarmg_pphd26@hri.res.in <span>Institute</span></a>
+          <a class="row" href="mailto:mgp.physica@gmail.com">mgp.physica@gmail.com <span>Personal</span></a>
+          <a class="row" href="https://inspirehep.net/authors/3098321" target="_blank" rel="noopener">INSPIRE-HEP <span>Profile →</span></a>
+          <a class="row" href="https://orcid.org/0000-0003-2755-6992" target="_blank" rel="noopener">0000-0003-2755-6992 <span>ORCID →</span></a>
+          <a class="row" href="https://scholar.google.com/citations?user=liEtN5MAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <span>Profile →</span></a>
+          <a class="row" href="https://www.linkedin.com/in/manakkumar-parmar/" target="_blank" rel="noopener">LinkedIn <span>Profile →</span></a>
+          <a class="row" href="https://www.researchgate.net/profile/Manakkumar-Parmar" target="_blank" rel="noopener">ResearchGate <span>Profile →</span></a>
+          <a class="row" href="https://arxiv.org/search/hep-ph?searchtype=author&amp;query=Parmar,+M" target="_blank" rel="noopener">arXiv <span>Papers →</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Manakkumar Parmar</span>
+    <span>Harish-Chandra Research Institute <i>·</i> Prayagraj, India</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
