@@ -2,7 +2,7 @@
 
 - When asked to update anything, make the change and push it to `main` straight away. Do not ask for permission first.
 - Keep the red-and-white theme (accent `#b0172f` on white). Fonts: Space Grotesk headings, IBM Plex Sans body, STIX Two Text italic for kets/math.
-- Name: "Manakkumar G. Parmar" everywhere (headings, titles, meta, footer, share image); "M. G. Parmar" only as the short brand in the top-left. Never the full middle name. "Manak Parmar" (the name he goes by) appears on the home page title, description, About text and JSON-LD for search. Publication author lists keep "M. Parmar" as published. Describe him as a PhD student (HRI, Quantum Information and Computation group), never as "physicist".
+- Name: every name a visitor can see (header brand, headings, tab titles, footer, author lists, share image) is exactly "Manakkumar G. Parmar". No other forms (no "M. G. Parmar", "M. Parmar", "Manak Parmar") in visible text or titles. Never the full middle name. Search-only aliases ("Manak Parmar", "Manakkumar Parmar", etc.) live only in the home meta description and JSON-LD alternateName. Describe him as a PhD student (HRI, Quantum Information and Computation group), never as "physicist".
 - Profile links order: Google Scholar, ORCID, INSPIRE-HEP, then the rest. Include YouTube (https://www.youtube.com/@manak.parmar).
 - Do not show citation counts anywhere.
 - Publications list follows INSPIRE-HEP: https://inspirehep.net/authors/3098321
