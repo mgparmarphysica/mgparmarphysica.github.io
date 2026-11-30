@@ -2,7 +2,7 @@
 
 - When asked to update anything, make the change and push it to `main` straight away. Do not ask for permission first.
 - Keep the red-and-white theme (accent `#b0172f` on white). Fonts: Space Grotesk headings, IBM Plex Sans body, STIX Two Text italic for kets/math.
-- Name in the top-left: "M. G. Parmar". Describe him as a PhD student (HRI, Quantum Information and Computation group), never as "physicist".
+- Name: "Manakkumar G. Parmar" everywhere (headings, titles, meta, footer, share image); "M. G. Parmar" only as the short brand in the top-left. Never the full middle name. Publication author lists keep "M. Parmar" as published. Describe him as a PhD student (HRI, Quantum Information and Computation group), never as "physicist".
 - Profile links order: Google Scholar, ORCID, INSPIRE-HEP, then the rest. Include YouTube (https://www.youtube.com/@manak.parmar).
 - Do not show citation counts anywhere.
 - Publications list follows INSPIRE-HEP: https://inspirehep.net/authors/3098321
@@ -15,5 +15,6 @@
 - Projects page: no report links. The branching-fractions project is the M.Sc. dissertation.
 - All link buttons look alike: red background (`#b0172f`), white text. Home has a "Contact me" button linking to `contact.html#message`.
 - Contact form (name and message required, email optional) posts to Web3Forms when `W3F_KEY` in contact.html is set, otherwise to FormSubmit AJAX; both deliver to the GitHub account email mgparmar.physica@gmail.com.
-- Logo: white stroked "MGP" monogram on a red rounded square (`favicon.svg`; PNG/ICO icons rendered from it). Shown in the browser tab and beside "M. G. Parmar" in the header.
+- Logo: bold white "MGP" (Inter Black outlines) on a red gradient rounded square. Browser-tab icon only, never in the page header. `favicon.svg`/`favicon.ico` use the tall, heavy small-size version; `apple-touch-icon.png`/`favicon-192.png` use the roomier version. Icon links carry `?v=N`; bump N when the icon changes.
 - Footer reads "Manakkumar G. Parmar · PhD student, Harish-Chandra Research Institute · Last updated <Month Year>". Never use the full middle name. Update the month and year on every page whenever the site changes.
+- Home links point to `./` (the canonical root), not `index.html`.
