@@ -26,13 +26,50 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <header class="top"><div class="bar"><a class="brand" href="index.html">M. G. Parmar</a><nav aria-label="Pages"><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="projects.html">Projects</a><a href="education.html">Education</a><a href="contact.html" aria-current="page">Contact</a></nav></div></header>
 <main><h1>Contact</h1>
-<p class="lede">Happy to talk physics and collaborations. Email is the best way to reach me.</p>
+<p class="lede">Happy to talk physics and collaborations. Send me a message here and it comes straight to my inbox.</p>
+<h2 id="message">Send a message</h2>
+<form id="contact-form" class="cform" novalidate>
+<div class="field"><label for="cf-name">Name <span class="req" aria-hidden="true">*</span></label>
+<input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+<div class="field"><label for="cf-email">Email <span class="opt">(optional, if you'd like a reply)</span></label>
+<input id="cf-email" name="email" type="email" autocomplete="email" maxlength="200" inputmode="email"></div>
+<div class="field"><label for="cf-msg">Message <span class="req" aria-hidden="true">*</span></label>
+<textarea id="cf-msg" name="message" rows="7" required maxlength="5000"></textarea></div>
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="form-foot"><button type="submit" id="cf-send">Send message</button><span class="meta"><span class="req">*</span> required</span></div>
+<p id="cf-status" class="status" role="status" aria-live="polite"></p>
+</form>
 <h2>Email</h2>
 <p style="font-size:19px;margin:0 0 6px"><a href="mailto:parmarmg_pphd26@hri.res.in">parmarmg_pphd26@hri.res.in</a> <span class="meta">· institute</span></p>
 <p style="font-size:19px;margin:0"><a href="mailto:mgp.physica@gmail.com">mgp.physica@gmail.com</a> <span class="meta">· personal</span></p>
 <h2>Profiles</h2>
-<ul class="links"><li><a class="pri" href="https://scholar.google.com/citations?user=liEtN5MAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li><li><a class="pri" href="https://orcid.org/0000-0003-2755-6992" target="_blank" rel="noopener">ORCID</a></li><li><a class="pri" href="https://inspirehep.net/authors/3098321" target="_blank" rel="noopener">INSPIRE-HEP</a></li><li><a href="https://arxiv.org/search/hep-ph?searchtype=author&query=Parmar,+M" target="_blank" rel="noopener">arXiv</a></li><li><a href="https://www.researchgate.net/profile/Manakkumar-Parmar" target="_blank" rel="noopener">ResearchGate</a></li><li><a href="https://www.linkedin.com/in/manakkumar-parmar/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.youtube.com/@manak.parmar" target="_blank" rel="noopener">YouTube</a></li></ul>
+<ul class="links"><li><a href="https://scholar.google.com/citations?user=liEtN5MAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener">Google Scholar</a></li><li><a href="https://orcid.org/0000-0003-2755-6992" target="_blank" rel="noopener">ORCID</a></li><li><a href="https://inspirehep.net/authors/3098321" target="_blank" rel="noopener">INSPIRE-HEP</a></li><li><a href="https://arxiv.org/search/hep-ph?searchtype=author&amp;query=Parmar,+M" target="_blank" rel="noopener">arXiv</a></li><li><a href="https://www.researchgate.net/profile/Manakkumar-Parmar" target="_blank" rel="noopener">ResearchGate</a></li><li><a href="https://www.linkedin.com/in/manakkumar-parmar/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://youtube.com/@manak.parmar" target="_blank" rel="noopener">YouTube</a></li></ul>
 <h2>Address</h2>
 <p>Harish-Chandra Research Institute<br>Chhatnag Road, Jhunsi<br>Prayagraj, Uttar Pradesh 211019, India</p></main>
+<script>{
+const f=document.getElementById('contact-form'),st=document.getElementById('cf-status'),btn=document.getElementById('cf-send');
+const nm=document.getElementById('cf-name'),em=document.getElementById('cf-email'),ms=document.getElementById('cf-msg');
+const ENDPOINT='https://formsubmit.co/ajax/mgparmar.physica@gmail.com';
+const say=(t,k)=>{st.textContent=t;st.className='status '+(k||'')};
+const mark=(el,bad)=>{el.setAttribute('aria-invalid',bad?'true':'false')};
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=nm.value.trim(),email=em.value.trim(),message=ms.value.trim();
+  mark(nm,!name);mark(ms,!message);mark(em,email&&!em.checkValidity());
+  if(!name||!message){say('Please fill in your name and a message.','err');(name?ms:nm).focus();return}
+  if(email&&!em.checkValidity()){say('That email address doesn\'t look right. Fix it or leave it empty.','err');em.focus();return}
+  if(f._honey.value){say('Thanks! Your message has been sent.','ok');f.reset();return}
+  btn.disabled=true;say('Sending…');
+  const body={name,message,_subject:'Website message from '+name,_template:'table',_captcha:'false'};
+  if(email){body.email=email;body._replyto=email}
+  try{
+    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&(d.success===true||d.success==='true')){say('Thanks, '+name+'! Your message has been sent.','ok');f.reset()}
+    else throw new Error(d.message||'failed');
+  }catch(err){say('Sorry, the message could not be sent right now. Please try again later, or email mgp.physica@gmail.com.','err')}
+  finally{btn.disabled=false}
+});
+}</script>
 <footer><div class="bar"><span>Manakkumar Gaurangkumar Parmar · PhD student, Harish-Chandra Research Institute</span><a href="contact.html">Get in touch</a></div></footer>
 </body></html>
