@@ -23,7 +23,7 @@ h2:first-of-type{border-top:0;padding-top:0;margin-top:8px}
 h3{font-size:18.5px;font-family:"IBM Plex Sans",sans-serif;font-weight:600;line-height:1.35}
 header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
 .bar{max-width:1080px;margin:auto;padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between}
-.brand{color:var(--accent)!important;letter-spacing:-.01em;font-family:"Space Grotesk",system-ui,sans-serif;font-size:22px;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--accent)!important;letter-spacing:-.01em;font-family:"Space Grotesk",system-ui,sans-serif;font-size:22px;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
 nav{display:flex;flex-wrap:wrap;gap:2px 4px}
 nav a{text-decoration:none;color:var(--soft);font-size:15px;padding:8px 10px;border-radius:6px;min-height:40px;display:inline-flex;align-items:center}
 nav a:hover{color:var(--ink);background:var(--band)}
@@ -186,3 +186,6 @@ footer .hint{padding-block:16px 0;font-size:13.5px;color:var(--soft)}
 .meta.warn{color:var(--accent);font-weight:500}
 @media(max-width:760px){.bloch-wrap{grid-template-columns:minmax(0,1fr)}#bloch{max-width:420px;justify-self:center}}
 @media(max-width:600px){#bell-svg .ket{font-size:26px}#bell-svg .out{font-size:34px}#bell-svg .gate text{font-size:26px}#otto{aspect-ratio:.82/1}.otto-ctrl{grid-template-columns:minmax(0,1fr)}.otto-ctrl label,.otto-ctrl input{grid-row:auto}.otto-out{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.otto-out div:last-child{grid-column:1/-1}.ketline{font-size:17px}.gates button{flex:1 1 auto}.qfig{margin-inline:-6px}}
+
+.brand img{width:30px;height:30px;border-radius:7px;flex:none}
+@media(max-width:380px){.brand img{width:26px;height:26px}}

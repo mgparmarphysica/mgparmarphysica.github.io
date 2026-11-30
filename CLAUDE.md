@@ -15,3 +15,5 @@
 - Projects page: no report links. The branching-fractions project is the M.Sc. dissertation.
 - All link buttons look alike: red background (`#b0172f`), white text. Home has a "Contact me" button linking to `contact.html#message`.
 - Contact form (name and message required, email optional) posts to Web3Forms when `W3F_KEY` in contact.html is set, otherwise to FormSubmit AJAX; both deliver to the GitHub account email mgparmar.physica@gmail.com.
+- Logo: white stroked "MGP" monogram on a red rounded square (`favicon.svg`; PNG/ICO icons rendered from it). Shown in the browser tab and beside "M. G. Parmar" in the header.
+- Footer reads "Manakkumar G. Parmar · PhD student, Harish-Chandra Research Institute · Last updated <Month Year>". Never use the full middle name. Update the month and year on every page whenever the site changes.
