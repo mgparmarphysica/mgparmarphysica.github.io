@@ -2,28 +2,28 @@
 VOICE: quiet, precise academic homepage; personal but not chatty.
 IDEA: a page from a physicist's notebook: ruled margins, bra-ket labels.
 PICTURE: portrait on the home page; Bloch sphere drawn in fine line on the research page.
-COLOUR and TYPE: red (#b0172f) and white, as on the original site; Cormorant Garamond titles + Inter body.
+COLOUR and TYPE: red (#b0172f) and white; Space Grotesk titles + IBM Plex Sans body, STIX Two italic for kets.
 LAYOUT: top bar with name and page links; one column of content up to 860px. Responsive from 320px phones to wide desktops.
 */
 :root{color-scheme:light;
 --bg:#ffffff;--ink:#1c1b19;--soft:#6b6862;--rule:#ece6e6;--band:#fbf4f5;--accent:#b0172f;--deep:#b0172f;--red-dark:#8e1226}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#fff}
 img{max-width:100%;height:auto;display:block}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:transparent;color:var(--ink);font:16.5px/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{color:var(--red-dark)}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.1;text-wrap:balance;margin:0}
-h1{font-size:clamp(34px,5vw,50px)}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,46px)}
 main>h1{margin-bottom:12px}
-h2{font-size:30px;margin:44px 0 14px;padding-top:18px;border-top:1px solid var(--rule)}
+h2{font-size:27px;margin:44px 0 14px;padding-top:18px;border-top:1px solid var(--rule)}
 h2::after{content:"";display:block;width:36px;height:2px;background:var(--accent);margin-top:10px}
 h2:first-of-type{border-top:0;padding-top:0;margin-top:8px}
-h3{font-size:19px;font-family:Inter,sans-serif;font-weight:600;line-height:1.35}
+h3{font-size:18.5px;font-family:"IBM Plex Sans",sans-serif;font-weight:600;line-height:1.35}
 header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
 .bar{max-width:1080px;margin:auto;padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between}
-.brand{color:var(--accent)!important;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand{color:var(--accent)!important;letter-spacing:-.01em;font-family:"Space Grotesk",system-ui,sans-serif;font-size:22px;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
 nav{display:flex;flex-wrap:wrap;gap:2px 4px}
 nav a{text-decoration:none;color:var(--soft);font-size:15px;padding:8px 10px;border-radius:6px;min-height:40px;display:inline-flex;align-items:center}
 nav a:hover{color:var(--ink);background:var(--band)}
@@ -32,7 +32,7 @@ main{max-width:860px;margin:auto;padding:clamp(28px,5vw,60px) max(4vw,16px) 40px
 .lede{color:var(--soft);font-size:18px;margin:10px 0 0}
 main>.lede{margin-bottom:32px}
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:1080px;margin:auto;padding:clamp(32px,6vw,72px) max(4vw,16px)}
-.hero h1{font-size:clamp(38px,6vw,56px)}
+.hero h1{font-size:clamp(34px,5.4vw,52px);font-weight:600}
 .role{font-size:19px;margin:14px 0 4px;font-weight:500}
 .inst{color:var(--soft);margin:0}
 .fig{position:relative;aspect-ratio:1/1;max-width:400px;width:100%;justify-self:center}
@@ -42,13 +42,13 @@ main>.lede{margin-bottom:32px}
 .links a:hover,.links a:focus-visible{background:var(--red-dark);border-color:var(--red-dark);color:#fff}
 
 .links svg{width:18px;height:18px;flex:none}
-.about{background:var(--band)}
+.about{background:color-mix(in srgb,var(--band) 80%,transparent)}
 .about .in{max-width:860px;margin:auto;padding:clamp(28px,4vw,56px) max(4vw,16px)}
 .about p{font-size:17.5px;margin:0 0 14px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
 .tiles a{display:block;padding:18px;border:1px solid var(--rule);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--bg)}
 .tiles a:hover{border-color:var(--accent)}
-.tiles b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;font-weight:500}
+.tiles b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:19px;font-weight:500}
 .tiles span{color:var(--soft);font-size:15px}
 .entry{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--rule)}
 .entry:last-child{border-bottom:0}
@@ -58,11 +58,11 @@ main>.lede{margin-bottom:32px}
 .tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--accent);color:#fff;margin-inline-end:6px;vertical-align:2px}
 .entry ul{margin:6px 0 0;padding-inline-start:20px}
 .entry li{margin:2px 0}
-.note{border-inline-start:3px solid var(--accent);padding:10px 16px;background:var(--band);border-radius:0 8px 8px 0;margin:18px 0;font-size:15.5px}
+.note{border-inline-start:3px solid var(--accent);padding:10px 16px;background:color-mix(in srgb,var(--band) 90%,transparent);border-radius:0 8px 8px 0;margin:18px 0;font-size:15.5px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none;margin:6px 0 0}
 .chips li{padding:10px 16px;border:1px solid var(--rule);border-radius:8px;background:var(--bg)}
 .chips li.now{border-color:var(--accent)}
-.ket{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;color:var(--accent)}
+
 footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
 footer .bar{padding-block:22px}
 .photo{justify-self:center;width:100%;max-width:340px;aspect-ratio:1/1}
@@ -132,3 +132,57 @@ body{font-size:15.5px}
 .status.ok{color:#1d6b3a;font-weight:500}
 .status.err{color:var(--accent);font-weight:500}
 @media(max-width:640px){.cform button{width:100%}}
+
+/* Interactive spin-bath background */
+.bg-field{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+footer{background:color-mix(in srgb,#fff 85%,transparent)}
+footer .hint{padding-block:16px 0;font-size:13.5px;color:var(--soft)}
+
+/* Quantum figures (Research page) */
+.qfig{margin:28px 0 36px;padding:clamp(16px,3vw,28px);border:1px solid var(--rule);border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 18px 40px -30px rgba(80,10,20,.35)}
+.qfig figcaption{margin-bottom:12px}
+.qfig figcaption .meta{margin:6px 0 0}
+.ketline{font-family:"STIX Two Text","Times New Roman",serif;font-style:italic;font-size:19px;margin:6px 0 10px;min-height:1.6em;color:var(--ink)}
+.ketline .meta{font-family:"IBM Plex Sans",sans-serif;font-style:normal}
+.ketline sup{font-size:.68em}
+.bloch-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(14px,3vw,30px);align-items:center}
+#bloch{width:100%;aspect-ratio:1/1;display:block;touch-action:pan-y;cursor:grab}
+#bloch:active{cursor:grabbing}
+.prob,.hrow{display:grid;grid-template-columns:44px minmax(0,1fr) 46px;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.prob b,.hrow b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.hrow span{font-family:"STIX Two Text",serif;font-style:italic;font-size:17px}
+.pbar{height:12px;border-radius:99px;background:var(--band);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+.gates{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;align-items:center}
+.gates button{font:inherit;font-size:15px;font-weight:500;min-height:44px;min-width:44px;padding:8px 14px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;transition:background .15s}
+.gates button:hover{background:var(--red-dark)}
+.gates button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.check{display:inline-flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+#bell-svg{width:100%;height:auto;display:block;margin:4px 0}
+#bell-svg .wire line{stroke:var(--soft);stroke-width:1.6}
+#bell-svg .ket{font-family:"STIX Two Text",serif;font-style:italic;font-size:19px;fill:var(--ink)}
+#bell-svg .gate rect,#bell-svg .meter rect{fill:#fff;stroke:var(--accent);stroke-width:2}
+#bell-svg .gate text{font:600 20px "Space Grotesk",sans-serif;fill:var(--accent)}
+#bell-svg .meter path,#bell-svg .meter line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}
+#bell-svg .cnot line{stroke:var(--accent);stroke-width:2}
+#bell-svg .cnot circle{fill:var(--accent)}
+#bell-svg .cnot .tgt{fill:#fff;stroke:var(--accent);stroke-width:2}
+#bell-svg .cnot{transition:opacity .3s}
+#bell-svg .out{font:600 26px "Space Grotesk",sans-serif;fill:var(--ink)}
+#bell-svg .out.flash{animation:flash .6s ease-out}
+@keyframes flash{from{fill:var(--accent)}to{fill:var(--ink)}}
+#bell-svg .pulse{fill:var(--accent);filter:drop-shadow(0 0 6px rgba(176,23,47,.6));transition:opacity .15s}
+.hist{max-width:440px;margin-top:8px}
+#otto{width:100%;aspect-ratio:2.1/1;display:block}
+.stroke{font-weight:500;margin:8px 0 4px;min-height:1.6em}
+.otto-ctrl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 28px;margin:10px 0}
+.otto-ctrl label{font-size:15px;grid-row:1}
+.otto-ctrl input{grid-row:2;width:100%;accent-color:var(--accent);min-height:36px}
+.otto-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 6px}
+.otto-out div{padding:10px 12px;background:var(--band);border-radius:10px}
+.otto-out dt{font-size:13.5px;color:var(--soft)}
+.otto-out dd{margin:2px 0 0;font:600 22px "Space Grotesk",sans-serif;white-space:nowrap}
+.meta.warn{color:var(--accent);font-weight:500}
+@media(max-width:760px){.bloch-wrap{grid-template-columns:minmax(0,1fr)}#bloch{max-width:420px;justify-self:center}}
+@media(max-width:600px){#bell-svg .ket{font-size:26px}#bell-svg .out{font-size:34px}#bell-svg .gate text{font-size:26px}#otto{aspect-ratio:.82/1}.otto-ctrl{grid-template-columns:minmax(0,1fr)}.otto-ctrl label,.otto-ctrl input{grid-row:auto}.otto-out{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.otto-out div:last-child{grid-column:1/-1}.ketline{font-size:17px}.gates button{flex:1 1 auto}.qfig{margin-inline:-6px}}

@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#b0172f">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mgparmarphysica.github.io/contact.html#page","url":"https://mgparmarphysica.github.io/contact.html","name":"Contact · Manakkumar Parmar (M. G. Parmar), HRI","description":"Contact Manakkumar Parmar, PhD student at the Harish-Chandra Research Institute, Prayagraj: email, academic profiles and address.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mgparmarphysica.github.io/#website","url":"https://mgparmarphysica.github.io/","name":"M. G. Parmar"},"about":{"@type":"Person","@id":"https://mgparmarphysica.github.io/#person","name":"Manakkumar Parmar","url":"https://mgparmarphysica.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mgparmarphysica.github.io/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://mgparmarphysica.github.io/contact.html"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Space+Grotesk:wght@500;600&amp;family=STIX+Two+Text:ital,wght@1,400&amp;display=swap">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css"></head><body>
 <header class="top"><div class="bar"><a class="brand" href="index.html">M. G. Parmar</a><nav aria-label="Pages"><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="projects.html">Projects</a><a href="education.html">Education</a><a href="contact.html" aria-current="page">Contact</a></nav></div></header>
@@ -49,7 +49,9 @@
 <script>{
 const f=document.getElementById('contact-form'),st=document.getElementById('cf-status'),btn=document.getElementById('cf-send');
 const nm=document.getElementById('cf-name'),em=document.getElementById('cf-email'),ms=document.getElementById('cf-msg');
-const ENDPOINT='https://formsubmit.co/ajax/mgparmar.physica@gmail.com';
+// Web3Forms access key (public by design; delivers to mgparmar.physica@gmail.com). Until it is set, FormSubmit is used.
+const W3F_KEY='';
+const FS_ENDPOINT='https://formsubmit.co/ajax/mgparmar.physica@gmail.com';
 const say=(t,k)=>{st.textContent=t;st.className='status '+(k||'')};
 const mark=(el,bad)=>{el.setAttribute('aria-invalid',bad?'true':'false')};
 f.addEventListener('submit',async e=>{
@@ -60,16 +62,24 @@ f.addEventListener('submit',async e=>{
   if(email&&!em.checkValidity()){say('That email address doesn\'t look right. Fix it or leave it empty.','err');em.focus();return}
   if(f._honey.value){say('Thanks! Your message has been sent.','ok');f.reset();return}
   btn.disabled=true;say('Sending…');
-  const body={name,message,_subject:'Website message from '+name,_template:'table',_captcha:'false'};
-  if(email){body.email=email;body._replyto=email}
   try{
-    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
-    const d=await r.json().catch(()=>({}));
+    let r,d;
+    if(W3F_KEY){
+      const body={access_key:W3F_KEY,subject:'Website message from '+name,from_name:name,name,message,botcheck:''};
+      if(email){body.email=email;body.replyto=email}
+      r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+    }else{
+      const body={name,message,_subject:'Website message from '+name,_template:'table',_captcha:'false'};
+      if(email){body.email=email;body._replyto=email}
+      r=await fetch(FS_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+    }
+    d=await r.json().catch(()=>({}));
     if(r.ok&&(d.success===true||d.success==='true')){say('Thanks, '+name+'! Your message has been sent.','ok');f.reset()}
-    else throw new Error(d.message||'failed');
+    else{const m=String(d.message||'');say(/activat/i.test(m)?'This form is being set up and isn\'t taking messages yet. Please email mgp.physica@gmail.com for now.':'Sorry, the message could not be sent right now. Please try again later, or email mgp.physica@gmail.com.','err')}
   }catch(err){say('Sorry, the message could not be sent right now. Please try again later, or email mgp.physica@gmail.com.','err')}
   finally{btn.disabled=false}
 });
 }</script>
-<footer><div class="bar"><span>Manakkumar Gaurangkumar Parmar · PhD student, Harish-Chandra Research Institute</span><a href="contact.html">Get in touch</a></div></footer>
+<footer><div class="bar hint"><span>The faint arrows behind this page are a bath of interacting spins. Move your pointer to line them up; click or tap an empty spot to measure them.</span></div><div class="bar"><span>Manakkumar Gaurangkumar Parmar · PhD student, Harish-Chandra Research Institute</span><a href="contact.html">Get in touch</a></div></footer>
+<script src="bg.js" defer></script>
 </body></html>

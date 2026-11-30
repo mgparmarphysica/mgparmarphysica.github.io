@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#b0172f">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mgparmarphysica.github.io/research.html#page","url":"https://mgparmarphysica.github.io/research.html","name":"Research · Manakkumar Parmar (M. G. Parmar), HRI","description":"Research interests of Manakkumar Parmar: quantum information, quantum thermodynamics and open quantum systems at HRI, plus earlier heavy-flavour hadron physics.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mgparmarphysica.github.io/#website","url":"https://mgparmarphysica.github.io/","name":"M. G. Parmar"},"about":{"@type":"Person","@id":"https://mgparmarphysica.github.io/#person","name":"Manakkumar Parmar","url":"https://mgparmarphysica.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mgparmarphysica.github.io/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://mgparmarphysica.github.io/research.html"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Space+Grotesk:wght@500;600&amp;family=STIX+Two+Text:ital,wght@1,400&amp;display=swap">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css"></head><body>
 <header class="top"><div class="bar"><a class="brand" href="index.html">M. G. Parmar</a><nav aria-label="Pages"><a href="index.html">Home</a><a href="research.html" aria-current="page">Research</a><a href="publications.html">Publications</a><a href="projects.html">Projects</a><a href="education.html">Education</a><a href="contact.html">Contact</a></nav></div></header>
@@ -30,24 +30,65 @@
 <h2>Interests</h2>
 <ul class="chips"><li class="now">Quantum thermodynamics</li><li class="now">Quantum information</li><li class="now">Open quantum systems</li><li>High-energy physics phenomenology</li></ul>
 <h2>Now: quantum information at HRI</h2>
-<div class="now-row"><div class="now-text"><p>I recently joined the Quantum Information and Computation group at the Harish-Chandra Research Institute. I'm still exploring the field and choosing a specific problem; this page will grow as that work takes shape.</p><p class="meta">The figure shows a qubit as a point on the Bloch sphere, with the state |ψ⟩ precessing around the vertical axis, as it would in a magnetic field.</p></div><div class="fig"><svg viewBox="0 0 400 400" role="img" aria-label="A Bloch sphere: a qubit state drawn as an arrow precessing around the vertical axis">
-<defs><radialGradient id="g" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="var(--bg)"/><stop offset="1" stop-color="var(--band)"/></radialGradient></defs>
-<circle cx="200" cy="200" r="150" fill="url(#g)" stroke="var(--deep)" stroke-width="1.6"/>
-<ellipse cx="200" cy="200" rx="150" ry="44" fill="none" stroke="var(--deep)" stroke-width="1" stroke-dasharray="4 5" opacity=".6"/>
-<ellipse cx="200" cy="200" rx="44" ry="150" fill="none" stroke="var(--deep)" stroke-width="1" opacity=".25"/>
-<line x1="200" y1="36" x2="200" y2="364" stroke="var(--soft)" stroke-width="1"/>
-<line x1="44" y1="200" x2="356" y2="200" stroke="var(--soft)" stroke-width="1"/>
-<ellipse id="prec" cx="200" cy="112" rx="104" ry="30" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="2 4"/>
-<line id="vec" x1="200" y1="200" x2="304" y2="112" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-<circle id="tip" cx="304" cy="112" r="7" fill="var(--accent)"/>
-<text x="212" y="30" font-family="Cormorant Garamond,serif" font-style="italic" font-size="22" fill="var(--ink)">|0⟩</text>
-<text x="212" y="388" font-family="Cormorant Garamond,serif" font-style="italic" font-size="22" fill="var(--ink)">|1⟩</text>
-<text id="psi" x="318" y="96" font-family="Cormorant Garamond,serif" font-style="italic" font-size="22" fill="var(--accent)">|ψ⟩</text>
-</svg></div></div>
+<p>I recently joined the Quantum Information and Computation group at the Harish-Chandra Research Institute. I'm still exploring the field and choosing a specific problem; this page will grow as that work takes shape.</p>
+<h2 id="hands-on">Quantum information, hands on</h2>
+<p>Three small interactive pictures from the field I now work in. Play with them.</p>
+
+<figure class="qfig">
+<figcaption><h3>A qubit on the Bloch sphere</h3><p class="meta">Every pure state of a qubit is a point on the surface of this sphere: |0⟩ at the top, |1⟩ at the bottom, superpositions everywhere else. Here the qubit is driven by a field whose direction and strength keep changing, so |ψ⟩ wanders over the whole surface at an uneven pace. Drag to turn the sphere, apply gates, or measure.</p></figcaption>
+<div class="bloch-wrap">
+<canvas id="bloch" role="img" aria-label="Bloch sphere with the qubit state vector on its surface"></canvas>
+<div class="bloch-side">
+<p id="bloch-state" class="ketline" aria-live="off"></p>
+<div class="prob"><span>P(0)</span><div class="pbar"><i id="bloch-p0"></i></div><b id="bloch-p0t">0</b></div>
+<div class="prob"><span>P(1)</span><div class="pbar"><i id="bloch-p1"></i></div><b id="bloch-p1t">0</b></div>
+<div class="gates" role="group" aria-label="Quantum gates"><button type="button" data-gate="X">X</button><button type="button" data-gate="Y">Y</button><button type="button" data-gate="Z">Z</button><button type="button" data-gate="H">H</button><button type="button" data-gate="S">S</button><button type="button" data-gate="T">T</button></div>
+<div class="gates"><button type="button" data-gate="measure">Measure</button><button type="button" data-gate="reset">Reset to |0⟩</button><button type="button" id="bloch-play" aria-pressed="true">Pause drift</button></div>
+<p id="bloch-msg" class="meta" aria-live="polite">Drifting: the qubit is driven by a slowly changing field.</p>
+</div></div>
+</figure>
+
+<figure class="qfig">
+<figcaption><h3>Making an entangled pair</h3><p class="meta">A Hadamard gate (H) puts the first qubit into an equal superposition; a CNOT then ties the second qubit to it. Measure, and the two qubits always agree: 00 or 11, never 01 or 10. Switch the CNOT off to watch the correlation disappear.</p></figcaption>
+<svg id="bell-svg" viewBox="0 0 600 200" role="img" aria-label="Quantum circuit: Hadamard on qubit 0, CNOT from qubit 0 to qubit 1, then measurement of both">
+<g class="wire"><line x1="60" y1="60" x2="448" y2="60"/><line x1="60" y1="140" x2="448" y2="140"/>
+<line x1="492" y1="57" x2="516" y2="57"/><line x1="492" y1="63" x2="516" y2="63"/><line x1="492" y1="137" x2="516" y2="137"/><line x1="492" y1="143" x2="516" y2="143"/></g>
+<text class="ket" x="8" y="66">q₀ |0⟩</text><text class="ket" x="8" y="146">q₁ |0⟩</text>
+<g class="gate"><rect x="150" y="40" width="40" height="40" rx="6"/><text x="170" y="67" text-anchor="middle">H</text></g>
+<g id="cnot" class="cnot"><line x1="300" y1="60" x2="300" y2="154"/><circle cx="300" cy="60" r="6"/><circle class="tgt" cx="300" cy="140" r="14"/><line x1="286" y1="140" x2="314" y2="140"/></g>
+<g class="meter"><rect x="448" y="40" width="44" height="40" rx="6"/><path d="M456 70 A14 14 0 0 1 484 70"/><line x1="470" y1="70" x2="481" y2="52"/>
+<rect x="448" y="120" width="44" height="40" rx="6"/><path d="M456 150 A14 14 0 0 1 484 150"/><line x1="470" y1="150" x2="481" y2="132"/></g>
+<text id="out0" class="out" x="540" y="68" text-anchor="middle">?</text><text id="out1" class="out" x="540" y="148" text-anchor="middle">?</text>
+<circle id="pulse0" class="pulse" cx="0" cy="60" r="7"/><circle id="pulse1" class="pulse" cx="0" cy="140" r="7"/>
+</svg>
+<p id="bell-state" class="ketline"></p>
+<div class="gates"><button type="button" id="bell-one">Run one shot</button><button type="button" id="bell-many">Run 100 shots</button><button type="button" id="bell-clear">Clear counts</button>
+<label class="check"><input type="checkbox" id="bell-ent" checked> CNOT on (entangle)</label></div>
+<div class="hist" aria-label="Measurement counts">
+<div class="hrow"><span>00</span><div class="pbar"><i id="bar00"></i></div><b id="cnt00">0</b></div>
+<div class="hrow"><span>01</span><div class="pbar"><i id="bar01"></i></div><b id="cnt01">0</b></div>
+<div class="hrow"><span>10</span><div class="pbar"><i id="bar10"></i></div><b id="cnt10">0</b></div>
+<div class="hrow"><span>11</span><div class="pbar"><i id="bar11"></i></div><b id="cnt11">0</b></div>
+</div>
+<p class="meta">Shots so far: <span id="bell-total">0</span></p>
+</figure>
+
+<figure class="qfig">
+<figcaption><h3>A one-qubit heat engine</h3><p class="meta">The quantum Otto cycle: squeeze the qubit's energy gap, let it cool in a cold bath, stretch the gap back, then heat it in a hot bath. The shaded area is the work extracted per cycle. Move the sliders to see when it works as an engine, and how close it gets to the Carnot limit.</p></figcaption>
+<canvas id="otto" role="img" aria-label="Otto cycle in the plane of energy gap and excited-state population, beside the qubit's two energy levels"></canvas>
+<p id="otto-stroke" class="stroke"></p>
+<div class="otto-ctrl">
+<label for="otto-w">Gap ratio ω<sub>c</sub>/ω<sub>h</sub> <b id="otto-wv"></b></label><input type="range" id="otto-w" min="0.1" max="0.95" step="0.01" value="0.5">
+<label for="otto-t">Temperature ratio T<sub>c</sub>/T<sub>h</sub> <b id="otto-tv"></b></label><input type="range" id="otto-t" min="0.05" max="0.9" step="0.01" value="0.25">
+</div>
+<dl class="otto-out"><div><dt>Efficiency</dt><dd id="otto-eff"></dd></div><div><dt>Carnot limit</dt><dd id="otto-carnot"></dd></div><div><dt>Work per cycle</dt><dd id="otto-work"></dd></div></dl>
+<p id="otto-note" class="meta"></p>
+</figure>
+
 <h2>Before: hadron physics</h2>
 <p>My earlier research was on heavy-flavour hadrons: mass spectra and decays of charmed and beauty mesons and tetraquarks, two-body non-leptonic decays of D, D<sub>s</sub>, B and B<sub>s</sub> mesons in the factorization approach, and transition form factors in B<sub>c</sub> decays. This work, done at SVNIT with A. K. Rai, appeared in <i>International Journal of Modern Physics A</i>, <i>European Physical Journal Plus</i> and conference proceedings. See <a href="publications.html">Publications</a>.</p>
 <p class="note">For an up-to-date list of papers and citations, see my profiles: <a href="https://scholar.google.com/citations?user=liEtN5MAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://orcid.org/0000-0003-2755-6992" target="_blank" rel="noopener">ORCID</a> · <a href="https://inspirehep.net/authors/3098321" target="_blank" rel="noopener">INSPIRE-HEP</a>.</p></main>
-<script>{const p=document.getElementById('prec'),v=document.getElementById('vec'),t=document.getElementById('tip'),lbl=document.getElementById('psi');
-if(p&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let a=0;const step=()=>{a+=0.008;const x=200+104*Math.cos(a),y=112+30*Math.sin(a);v.setAttribute('x2',x);v.setAttribute('y2',y);t.setAttribute('cx',x);t.setAttribute('cy',y);lbl.setAttribute('x',x+12);lbl.setAttribute('y',y-14);requestAnimationFrame(step)};requestAnimationFrame(step)}}</script>
-<footer><div class="bar"><span>Manakkumar Gaurangkumar Parmar · PhD student, Harish-Chandra Research Institute</span><a href="contact.html">Get in touch</a></div></footer>
+<script src="qic.js" defer></script>
+<footer><div class="bar hint"><span>The faint arrows behind this page are a bath of interacting spins. Move your pointer to line them up; click or tap an empty spot to measure them.</span></div><div class="bar"><span>Manakkumar Gaurangkumar Parmar · PhD student, Harish-Chandra Research Institute</span><a href="contact.html">Get in touch</a></div></footer>
+<script src="bg.js" defer></script>
 </body></html>
