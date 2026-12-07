@@ -25,14 +25,11 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/favicon-192.png?v=2" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="style.css"></head><body>
 <header class="top"><div class="bar"><a class="brand" href="./">Manakkumar G. Parmar</a><nav aria-label="Pages"><a href="./">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="projects.html">Projects</a><a href="education.html">Education</a><a href="simulations.html" aria-current="page">Simulations</a><a href="contact.html">Contact</a></nav></div></header>
-<main><h1>Simulations</h1>
+<main class="wide"><div class="simgrid"><aside class="toc" id="toc" aria-label="Lessons"></aside><div class="simmain"><h1>Simulations</h1>
 <p class="lede">Small experiments you can play with, building up quantum mechanics one step at a time, all the way to quantum information and quantum computing. If you have done Class 12 physics, you already have everything you need.</p>
-<div class="series" role="group" aria-label="Lessons">
-<a href="#stern-gerlach" data-lesson="stern-gerlach"><b>1</b><span>The Stern–Gerlach experiment<small>Atoms that can only point up or down</small></span></a>
-<a href="#pure-mixed" data-lesson="pure-mixed"><b>2</b><span>Pure and mixed states<small>The density matrix, and a game of mystery boxes</small></span></a>
-</div>
 
-<section class="lesson" id="stern-gerlach" data-short="The Stern–Gerlach experiment">
+
+<section class="lesson" id="stern-gerlach" data-short="The Stern–Gerlach experiment" data-blurb="Atoms that can only point up or down" data-part="One qubit" data-script="sg.js">
 <h2>1. The Stern–Gerlach experiment</h2>
 <div class="step" data-title="One magnet">
 <p>Every atom of silver behaves like a tiny bar magnet. Put a bar magnet in a uniform magnetic field and it only twists. But in a field that is <em>stronger at one end</em> than the other, it also gets pushed: up if its north end points one way, down if it points the other way, and somewhere in between if it is tilted. So a magnet like this acts as a sorting machine: it sorts atoms by which way their tiny magnets point.</p>
@@ -81,7 +78,7 @@
 </div>
 </section>
 
-<section class="lesson" id="pure-mixed" data-short="Pure and mixed states">
+<section class="lesson" id="pure-mixed" data-short="Pure and mixed states" data-blurb="The density matrix, and a game of mystery boxes" data-part="One qubit" data-script="mix.js">
 <h2>2. Pure and mixed states</h2>
 <div class="step" data-title="Two boxes">
 <p>In lesson 1, atoms that were <span class="k">|↑⟩</span> split 50 : 50 in a sideways magnet. Here is a puzzle built on that. I prepare two boxes of silver atoms in two different ways:</p>
@@ -123,6 +120,10 @@
 <li><b>Hermitian:</b> <span class="k">ρ† = ρ</span>. The diagonal numbers are real, and the two off-diagonal numbers are complex conjugates of each other.</li>
 <li><b>Trace one:</b> <span class="k">Tr ρ = 1</span>. The diagonal adds up to 1, because the probabilities of all outcomes add up to 1.</li>
 <li><b>Positive:</b> <span class="k">⟨φ|ρ|φ⟩ ≥ 0</span> for every state <span class="k">|φ⟩</span>, so all its eigenvalues are 0 or more. No probability is ever negative.</li>
+</ol>
+
+<h3 class="sub">What the density matrix tells you</h3>
+<ol class="props">
 <li><b>It predicts every measurement:</b> the probability of finding the atom in <span class="k">|φ⟩</span> is <span class="k">⟨φ|ρ|φ⟩</span>, and the average value of any quantity A is <span class="k">Tr(ρA)</span>.</li>
 <li><b>Purity tells pure from mixed:</b> <span class="k">Tr(ρ²) = 1</span> for a pure state (then <span class="k">ρ² = ρ</span>), and <span class="k">Tr(ρ²) &lt; 1</span> for a mixed state. For one qubit the smallest possible value is ½, reached by <span class="k">ρ = I/2</span>: the <em>maximally mixed</em> state, which gives 50 : 50 in every direction.</li>
 <li><b>Different recipes, same ρ, same physics:</b> half <span class="k">|↑⟩</span> and half <span class="k">|↓⟩</span> gives exactly the same ρ as half <span class="k">|→⟩</span> and half <span class="k">|←⟩</span>. No experiment can tell such recipes apart. Everything you can ever measure is in ρ.</li>
@@ -178,10 +179,95 @@
 <p class="note"><b>What to remember.</b> A <b>pure</b> state is one ket <span class="k">|ψ⟩</span>; some magnet direction gives a certain result; its point is on the surface of the Bloch ball and <span class="k">Tr(ρ²) = 1</span>. A <b>mixed</b> state is a statistical mixture with no single ket; no direction gives a certain result; its point is inside the ball and <span class="k">Tr(ρ²) &lt; 1</span>. The density matrix ρ describes both. Mixed states are everywhere in real quantum computers: noise from the surroundings slowly pulls pure qubits inwards, towards the centre of the ball.</p>
 </div>
 </section>
+
+<section class="lesson" id="entanglement" data-short="Entangled pairs" data-blurb="Making them in the lab, and why entangled is not mixed" data-part="Two qubits" data-script="simkit.js ent.js">
+<h2>3. Entangled pairs</h2>
+<div class="step" data-title="Making a pair">
+<p>So far we had one atom at a time. Now take two. Each atom is a qubit, so the pair has four basic states: <span class="k">|↑↑⟩</span>, <span class="k">|↑↓⟩</span>, <span class="k">|↓↑⟩</span> and <span class="k">|↓↓⟩</span> (the first arrow is atom 1, the second is atom 2). The pair can be in a superposition of all four.</p>
+<p>Some two-atom states can be split into "atom 1 is in this state, and atom 2 is in that state". For example, <span class="k">|↑⟩|→⟩</span>. Those are called <em>product states</em>. A state that cannot be split like this is <strong>entangled</strong>. The most famous one is the Bell state</p>
+<p class="eq big"><span class="k">|Φ⁺⟩ = (|↑↑⟩ + |↓↓⟩) / √2</span></p>
+<p>Neither atom is up and neither is down, yet the two always agree. How do you make one in a lab? There are a few ways. Shine a laser into a special crystal and, now and then, one photon splits into two photons whose polarisations are entangled. With trapped ions or superconducting circuits, carefully timed laser or microwave pulses act as <em>quantum gates</em> on the qubits. Here is the gate recipe:</p>
+<ol class="props">
+<li><b>Start</b> both atoms in <span class="k">|↑↑⟩</span>.</li>
+<li><b>Hadamard pulse (H) on atom 1:</b> it turns <span class="k">|↑⟩</span> into <span class="k">(|↑⟩ + |↓⟩) / √2</span>, the same tilt from z to x as in lesson 1.</li>
+<li><b>CNOT</b> ("controlled NOT"): if atom 1 is <span class="k">|↓⟩</span>, flip atom 2; if it is <span class="k">|↑⟩</span>, do nothing. Each part of the superposition gets its own treatment, and the pair ends up in <span class="k">(|↑↑⟩ + |↓↓⟩) / √2</span>.</li>
+</ol>
+
+<figure class="qfig">
+<figcaption><h3>The entangling bench</h3><p class="meta">Apply pulses in any order and watch the state of the pair. The two small balls show each atom <em>on its own</em>: the arrow is its Bloch vector. Then measure many pairs and compare the two atoms' results.</p></figcaption>
+<div class="gates" role="group" aria-label="Pulses"><button type="button" data-op="H1">H on atom 1</button><button type="button" data-op="H2">H on atom 2</button><button type="button" data-op="CX">CNOT (1 controls 2)</button><button type="button" data-op="X2">Flip atom 2</button><button type="button" data-op="reset" class="ghost">Start again</button></div>
+<p id="en1-recipe" class="recipe"></p>
+<p id="en1-ket" class="ketline"></p>
+<div class="amps" id="en1-amps"></div>
+<div class="duo">
+<div><canvas id="en1-b1" role="img" aria-label="Bloch ball of atom 1 on its own"></canvas><p class="meta c" id="en1-c1"></p></div>
+<div><canvas id="en1-b2" role="img" aria-label="Bloch ball of atom 2 on its own"></canvas><p class="meta c" id="en1-c2"></p></div>
+</div>
+<p id="en1-status" class="pill"></p>
+<h4 class="mini">Measure many pairs</h4>
+<div class="twoaxes"><div><span class="lab">Atom 1 magnet</span><div class="seg" id="en1-m1"><button type="button" data-ax="z" aria-pressed="true">z</button><button type="button" data-ax="x" aria-pressed="false">x</button></div></div><div><span class="lab">Atom 2 magnet</span><div class="seg" id="en1-m2"><button type="button" data-ax="z" aria-pressed="true">z</button><button type="button" data-ax="x" aria-pressed="false">x</button></div></div><div class="gates"><button type="button" id="en1-run">Measure 500 pairs</button></div></div>
+<div class="hist" id="en1-hist"></div>
+<p id="en1-agree" class="res" aria-live="polite"></p>
+</figure>
+<p>Try the recipe: <b>H on atom 1</b>, then <b>CNOT</b>. Measured along z, the atoms always agree: <span class="k">↑↑</span> or <span class="k">↓↓</span>, half the time each. Now set both magnets to x: they <em>still</em> always agree. And look at the two small balls. Each atom's arrow has shrunk to a dot at the centre: on its own, each atom is maximally mixed. Hold on to that; it is the subject of the next step.</p>
+</div>
+
+<div class="step" data-title="Entangled is not mixed">
+<p>Two atoms that always agree in z could also come from a much more boring machine. Source C below flips a coin for each pair: heads, it sends out <span class="k">|↑↑⟩</span>; tails, <span class="k">|↓↓⟩</span>. Source E sends out the entangled pair <span class="k">(|↑↑⟩ + |↓↓⟩) / √2</span>. Can you tell them apart?</p>
+
+<figure class="qfig">
+<figcaption><h3>Entangled source vs coin-flip source</h3><p class="meta">Each source sends one atom to the left magnet and its partner to the right magnet. Choose what each magnet measures and count how often the two atoms agree.</p></figcaption>
+<div class="twoaxes"><div><span class="lab">Left magnet (atom 1)</span><div class="seg" id="en2-m1"><button type="button" data-ax="z" aria-pressed="true">z</button><button type="button" data-ax="x" aria-pressed="false">x</button></div></div><div><span class="lab">Right magnet (atom 2)</span><div class="seg" id="en2-m2"><button type="button" data-ax="z" aria-pressed="true">z</button><button type="button" data-ax="x" aria-pressed="false">x</button></div></div></div>
+<canvas id="en2" role="img" aria-label="Two sources, E and C, each send a pair of atoms to a left and a right magnet. Counters show how often the two results agree."></canvas>
+<div class="gates"><button type="button" id="en2-stream" aria-pressed="true">Pause</button><button type="button" id="en2-many">Fire 500 pairs from each</button><button type="button" id="en2-clear">Reset counts</button></div>
+<p id="en2-res" class="res" aria-live="polite"></p>
+</figure>
+
+<p>Both magnets on z: the sources look identical. Both on x: the entangled pairs still agree every time, but the coin-flip pairs agree only half the time. The coin-flip pairs are correlated only in up/down. The entangled pairs are correlated along x as well, which no coin-flip recipe can copy.</p>
+<div class="tablewrap"><table class="cmp">
+<thead><tr><th scope="col"></th><th scope="col">Source E (entangled)</th><th scope="col">Source C (coin flip)</th></tr></thead>
+<tbody>
+<tr><th scope="row">The pair as one ket?</th><td>Yes: <span class="k">(|↑↑⟩ + |↓↓⟩) / √2</span></td><td>No ket exists</td></tr>
+<tr><th scope="row">The pair: <span class="k">Tr(ρ²)</span></th><td>1, so <b>pure</b></td><td>½, so <b>mixed</b></td></tr>
+<tr><th scope="row">One atom alone: ρ</th><td><span class="k">I/2</span>, maximally mixed</td><td><span class="k">I/2</span>, maximally mixed</td></tr>
+<tr><th scope="row">Agree when both measure x</th><td>Always</td><td>Half the time</td></tr>
+</tbody></table></div>
+<p class="note"><b>Entangled does not mean mixed.</b> The entangled pair is in a perfectly pure state: we know everything that can be known about the pair. What we cannot do is give each atom a state of its own. Look at one atom alone and it seems maximally mixed, because all the information sits in the correlations <em>between</em> the two atoms. Source C is different: there the pair itself is mixed, because a coin we never see decides what comes out.</p>
+<p>How do you get "atom 1 alone" from the pair's ρ? Add up over everything atom 2 could be. This is called the <em>partial trace</em>, and the result is called the <em>reduced density matrix</em>. For the Bell pair it gives ½<span class="mat m2"><span>1</span><span>0</span><span>0</span><span>1</span></span> = <span class="k">I/2</span>.</p>
+</div>
+
+<div class="step" data-title="Mixed vs maximally mixed">
+<p>Every mixed state sits inside the Bloch ball, but only one sits at the very centre: the <strong>maximally mixed state</strong>, <span class="k">ρ = I/2</span>. The difference matters:</p>
+<ul class="learn">
+<li><b>Mixed, but not maximally:</b> the point is inside the ball, away from the centre. Some magnet direction still gives a biased result, say 80 : 20. You know something about the atom.</li>
+<li><b>Maximally mixed:</b> the point is exactly at the centre. Every direction gives 50 : 50, and you know nothing at all. <span class="k">Tr(ρ²) = ½</span>, the smallest value a qubit can have.</li>
+</ul>
+<p>A neat way to measure "how much you don't know" is the <em>entropy</em> of ρ, counted in bits: <span class="k">S = −λ₁ log₂ λ₁ − λ₂ log₂ λ₂</span>, where λ₁ and λ₂ are the eigenvalues of ρ. A pure state has S = 0 (nothing missing), and the maximally mixed state has S = 1 bit (one full coin flip missing).</p>
+<p>There are two quite different ways to push a pure qubit into the ball. <b>Noise</b>: the qubit gets jostled by its surroundings in ways nobody keeps track of. Or <b>entanglement</b>: the qubit becomes entangled with a partner. In both cases the qubit on its own becomes mixed. But with entanglement nothing is lost: the pair together stays pure.</p>
+
+<figure class="qfig">
+<figcaption><h3>Two ways into the ball</h3><p class="meta">Pick a cause and turn the dial. Watch the qubit's point move from the surface towards the centre, and read off how pure, mixed or maximally mixed it is.</p></figcaption>
+<div class="seg" id="en3-mode" role="group" aria-label="Cause"><button type="button" data-mode="noise" aria-pressed="true">Noise</button><button type="button" data-mode="ent" aria-pressed="false">Entangle with a partner</button></div>
+<div class="mixwrap">
+<canvas id="en3" role="img" aria-label="Bloch ball showing the qubit's state moving inwards as noise or entanglement grows"></canvas>
+<div class="mixside">
+<div class="field2" id="en3-startbox"><span class="lab">Starting state</span><div class="seg kets" id="en3-start" role="group" aria-label="Starting state"><button type="button" data-v="z"><span class="k">|↑⟩</span></button><button type="button" data-v="x"><span class="k">|→⟩</span></button><button type="button" data-v="y"><span class="k">|⊙⟩</span></button></div></div>
+<div class="slider"><label for="en3-s" id="en3-slab">Amount of noise</label><input type="range" id="en3-s" min="0" max="1" step="0.05" value="0"><b id="en3-sv" class="sval"></b></div>
+<p id="en3-pill" class="pill"></p>
+<p class="eq left"><span class="k">ρ</span> = <span id="en3-rho"></span></p>
+<table class="meas" id="en3-tab"></table>
+<p id="en3-pair" class="meta"></p>
+</div></div>
+</figure>
+
+<h3 class="sub">Quick check</h3>
+<div id="en3-quiz" class="quizlist"></div>
+<p class="note"><b>What to remember.</b> Entanglement is a property of a <em>pure</em> state of two or more systems, one that cannot be split into separate states for each. Its parts, looked at alone, are mixed, and for a Bell pair they are maximally mixed. A mixed state has its point inside the Bloch ball; the maximally mixed state is the single point at the centre, where every measurement is a fair coin. For two atoms the maximally mixed state is <span class="k">I/4</span>, with <span class="k">Tr(ρ²) = ¼</span>. So the coin-flip source C, with ½, is mixed but not maximally mixed.</p>
+</div>
+</section>
+</div></div>
 </main>
 <script src="lessons.js" defer></script>
-<script src="sg.js" defer></script>
-<script src="mix.js" defer></script>
 <footer><div class="bar hint"><span>The faint arrows behind this page are a bath of interacting spins. Move your pointer to line them up; click or tap an empty spot to measure them.</span></div><div class="bar"><span>Manakkumar G. Parmar · PhD student, Harish-Chandra Research Institute · Last updated <time datetime="2026-12">December 2026</time></span><a href="contact.html">Get in touch</a></div></footer>
 <script src="bg.js" defer></script>
 </body></html>
