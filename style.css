@@ -187,3 +187,55 @@ footer .hint{padding-block:16px 0;font-size:13.5px;color:var(--soft)}
 @media(max-width:760px){.bloch-wrap{grid-template-columns:minmax(0,1fr)}#bloch{max-width:420px;justify-self:center}}
 @media(max-width:600px){#bell-svg .ket{font-size:26px}#bell-svg .out{font-size:34px}#bell-svg .gate text{font-size:26px}#otto{aspect-ratio:.82/1}.otto-ctrl{grid-template-columns:minmax(0,1fr)}.otto-ctrl label,.otto-ctrl input{grid-row:auto}.otto-out{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.otto-out div:last-child{grid-column:1/-1}.ketline{font-size:17px}.gates button{flex:1 1 auto}.qfig{margin-inline:-6px}}
 
+
+/* Simulations page */
+.k{font-family:"STIX Two Text","Times New Roman",serif;font-style:italic;white-space:nowrap}
+.series{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px}
+.series a{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);text-decoration:none;color:var(--ink)}
+.series a:hover{border-color:var(--accent)}
+.series b{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font:600 17px "Space Grotesk",sans-serif}
+.series span{font-weight:500}
+.series small{display:block;color:var(--soft);font-weight:400;font-size:14.5px}
+h3.sub{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;font-size:22px;margin:36px 0 10px}
+#sg1{width:100%;aspect-ratio:2.3/1;display:block}
+#sg2{width:100%;aspect-ratio:2.25/1;display:block;margin-top:8px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.seg button,.presets button,.opts button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:8px 14px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;transition:background .15s}
+.seg button[aria-pressed=false]{background:#fff;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.seg button:hover,.presets button:hover{background:var(--red-dark);color:#fff}
+.seg button:focus-visible,.presets button:focus-visible,.opts button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.presets button[aria-pressed=true]{background:var(--red-dark);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--red-dark)}
+.slider{display:grid;gap:2px;max-width:420px;margin:10px 0 4px}
+.slider label{font-size:15px}
+.slider input,.mag input[type=range]{width:100%;accent-color:var(--accent);min-height:36px}
+.res{margin:10px 0 4px;font-weight:500;min-height:1.6em;font-variant-numeric:tabular-nums}
+.res .k{font-size:1.1em}
+.quiz{border-inline-start:3px solid var(--accent);background:var(--band);border-radius:0 10px 10px 0;padding:12px 16px;margin:6px 0 10px}
+.quiz p{margin:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.opts button{background:#fff;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent);text-align:start}
+.opts button:not(:disabled):hover{background:var(--accent);color:#fff}
+.opts button:disabled{cursor:default;opacity:.55}
+.opts button.right{background:var(--accent);color:#fff;opacity:1}
+.opts button.right::before{content:"✓ "}
+.opts button.wrong{opacity:1;text-decoration:line-through}
+#sg2-a.ok b{color:#1d6b3a}
+#sg2-a.no b{color:var(--accent)}
+.build{margin-top:14px;border-top:1px solid var(--rule);padding-top:8px}
+.build summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.mags{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:6px}
+.mag{border:1px solid var(--rule);border-radius:10px;padding:8px 14px 12px;margin:0;background:#fff}
+.mag legend{font-weight:600;padding:0 6px;font-size:15px}
+.mag .row{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:6px}
+.mag .row:has(input){grid-template-columns:minmax(0,1fr) 44px;align-items:center}
+.mag .row:has(input) .lab{grid-column:1/-1}
+.mag .lab{font-size:14px;color:var(--soft)}
+.mag .seg{margin:4px 0 0}
+.mag .seg button{font-size:14px;padding:6px 11px;min-height:40px}
+.mag .thv{text-align:right;font-variant-numeric:tabular-nums}
+.mag .lastnote{margin:10px 0 0}
+.learn{padding-inline-start:20px}
+.learn li{margin:0 0 10px}
+@media(max-width:600px){#sg1{aspect-ratio:1.35/1}#sg2{aspect-ratio:1.2/1}.presets button{flex:1 1 auto}}
+.mag [hidden],.mag[hidden]{display:none}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulations · Manakkumar G. Parmar</title>
+<meta name="description" content="Interactive quantum physics simulations by Manakkumar G. Parmar, from the Stern–Gerlach experiment towards quantum information and computing. Class 12 physics is all you need.">
+<meta name="author" content="Manakkumar G. Parmar">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://mgparmarphysica.github.io/simulations.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="M. G. Parmar">
+<meta property="og:title" content="Simulations · Manakkumar G. Parmar">
+<meta property="og:description" content="Interactive quantum physics simulations by Manakkumar G. Parmar, from the Stern–Gerlach experiment towards quantum information and computing. Class 12 physics is all you need.">
+<meta property="og:url" content="https://mgparmarphysica.github.io/simulations.html">
+<meta property="og:image" content="https://mgparmarphysica.github.io/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Manakkumar G. Parmar, PhD student, Quantum Information and Computation group, HRI">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Simulations · Manakkumar G. Parmar">
+<meta name="twitter:description" content="Interactive quantum physics simulations by Manakkumar G. Parmar, from the Stern–Gerlach experiment towards quantum information and computing. Class 12 physics is all you need.">
+<meta name="twitter:image" content="https://mgparmarphysica.github.io/og-image.png">
+<meta name="theme-color" content="#b0172f">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mgparmarphysica.github.io/simulations.html#page","url":"https://mgparmarphysica.github.io/simulations.html","name":"Simulations · Manakkumar G. Parmar","description":"Interactive quantum physics simulations by Manakkumar G. Parmar, from the Stern–Gerlach experiment towards quantum information and computing. Class 12 physics is all you need.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://mgparmarphysica.github.io/#website","url":"https://mgparmarphysica.github.io/","name":"M. G. Parmar"},"about":{"@type":"Person","@id":"https://mgparmarphysica.github.io/#person","name":"Manakkumar G. Parmar","url":"https://mgparmarphysica.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mgparmarphysica.github.io/"},{"@type":"ListItem","position":2,"name":"Simulations","item":"https://mgparmarphysica.github.io/simulations.html"}]},{"@type":"LearningResource","name":"The Stern–Gerlach experiment: an interactive simulation","url":"https://mgparmarphysica.github.io/simulations.html#stern-gerlach","learningResourceType":"Simulation","educationalLevel":"Class 12 and above","inLanguage":"en","teaches":["Stern–Gerlach experiment","Electron spin","Quantum measurement","Two-state quantum systems"],"author":{"@id":"https://mgparmarphysica.github.io/#person"},"isPartOf":{"@id":"https://mgparmarphysica.github.io/simulations.html#page"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Space+Grotesk:wght@500;600&amp;family=STIX+Two+Text:ital,wght@1,400&amp;display=swap">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/favicon-192.png?v=2" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div class="bar"><a class="brand" href="./">Manakkumar G. Parmar</a><nav aria-label="Pages"><a href="./">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="projects.html">Projects</a><a href="education.html">Education</a><a href="simulations.html" aria-current="page">Simulations</a><a href="contact.html">Contact</a></nav></div></header>
+<main><h1>Simulations</h1>
+<p class="lede">Small experiments you can play with, building up quantum mechanics one step at a time, all the way to quantum information and quantum computing. If you have done Class 12 physics, you already have everything you need.</p>
+<ol class="series" aria-label="Simulations in this series">
+<li><a href="#stern-gerlach"><b>1</b><span>The Stern–Gerlach experiment<small>Atoms that can only point up or down</small></span></a></li>
+</ol>
+
+<h2 id="stern-gerlach">1. The Stern–Gerlach experiment</h2>
+<p>Every atom of silver behaves like a tiny bar magnet. Put a bar magnet in a uniform magnetic field and it only twists. But in a field that is <em>stronger at one end</em> than the other, it also gets pushed: up if its north end points one way, down if it points the other way, and somewhere in between if it is tilted. So a magnet like this acts as a sorting machine: it sorts atoms by which way their tiny magnets point.</p>
+<p>Silver atoms boiled out of a hot oven point every which way, with no preferred direction. So common sense (and classical physics) says the beam should be smeared out into a continuous band. In February 1922, in Frankfurt, Otto Stern and Walther Gerlach tried it. Fire some atoms below and see what they found.</p>
+
+<figure class="qfig">
+<figcaption><h3>Experiment 1: fire silver atoms through a magnet</h3><p class="meta">The oven sends a thin beam of atoms between the poles of the magnet and onto a screen. Each dot on the screen is one atom landing. Switch between what classical physics predicts and what nature actually does.</p></figcaption>
+<canvas id="sg1" role="img" aria-label="Side view of the experiment: an oven sends a beam of silver atoms between the poles of a magnet and onto a screen. Each atom that lands leaves a dot on the screen."></canvas>
+<div class="seg" role="group" aria-label="Which physics to show"><button type="button" data-mode="classical" aria-pressed="false">Classical prediction</button><button type="button" data-mode="quantum" aria-pressed="true">What nature does</button></div>
+<div class="gates"><button type="button" id="sg1-one">Fire one atom</button><button type="button" id="sg1-stream" aria-pressed="false">Start the beam</button><button type="button" id="sg1-clear">Clear screen</button></div>
+<div class="slider"><label for="sg1-s">Magnet strength <b id="sg1-sv"></b></label><input type="range" id="sg1-s" min="0" max="1" step="0.05" value="0.8"></div>
+<p id="sg1-count" class="res" aria-live="polite"></p>
+<p id="sg1-note" class="meta"></p>
+</figure>
+
+<p>Nature gives <strong>two spots and nothing in between</strong>. Every single atom lands either in the top spot or in the bottom spot. Make the magnet weaker and the two spots move closer together, but they never melt into a smear. The tiny magnet of a silver atom, measured along the field, can only take two values. We call them <strong>spin up</strong> and <strong>spin down</strong> and write them <span class="k">|↑⟩</span> and <span class="k">|↓⟩</span> (the strange brackets are just labels for "the state of the atom").</p>
+<p>This magnetism comes from the single outermost electron of silver, which carries a built-in amount of angular momentum called <em>spin</em>. In 1922 nobody knew about spin yet; the explanation came a few years later. The lesson stayed: angular momentum is not continuous. It comes in fixed steps, and here there are just two possibilities. That is what <em>quantised</em> means.</p>
+<p class="note"><b>A fun fact.</b> The silver layer on Stern and Gerlach's plate was too thin to see. It showed up only when Stern, who smoked cheap cigars, breathed on it: the sulphur in the smoke turned the silver into black silver sulphide, and the two lines appeared.</p>
+
+<h3 class="sub">Now chain the magnets together</h3>
+<p>A magnet does not have to point vertically. Turn it sideways and it sorts atoms into <em>right</em> <span class="k">|→⟩</span> and <em>left</em> <span class="k">|←⟩</span> instead. Now put magnets one after another. After each magnet you block one of the two beams and let the other go on to the next magnet. Before you run each classic experiment below, make a guess.</p>
+
+<figure class="qfig">
+<figcaption><h3>Experiment 2: magnets in a row</h3><p class="meta">Each box is a Stern–Gerlach magnet; the arrow inside shows the direction it measures. The black bar blocks one beam. The numbers count atoms. Pick a classic experiment and guess first, or build your own below.</p></figcaption>
+<div class="presets" role="group" aria-label="Classic experiments"><button type="button" data-preset="0">A · z, then z again</button><button type="button" data-preset="1">B · z, then x</button><button type="button" data-preset="2">C · z, x, then z</button></div>
+<div id="sg2-quiz" class="quiz" hidden><p id="sg2-q"></p><div class="opts" id="sg2-opts"></div><p id="sg2-a" aria-live="polite"></p></div>
+<canvas id="sg2" role="img" aria-label="A row of Stern–Gerlach magnets. One output of each magnet is blocked; the other feeds the next magnet, and the last magnet sends atoms into two counters."></canvas>
+<div class="gates"><button type="button" id="sg2-stream" aria-pressed="true">Pause the beam</button><button type="button" id="sg2-many">Fire 1000 atoms</button><button type="button" id="sg2-clear">Reset counts</button></div>
+<p id="sg2-res" class="res" aria-live="polite"></p>
+<details class="build" open><summary>Build your own</summary>
+<div class="seg" role="group" aria-label="Number of magnets" id="sg2-n"><button type="button" data-n="1" aria-pressed="false">1 magnet</button><button type="button" data-n="2" aria-pressed="true">2 magnets</button><button type="button" data-n="3" aria-pressed="false">3 magnets</button></div>
+<div id="sg2-mags" class="mags"></div>
+</details>
+</figure>
+
+<p>What did the experiments show?</p>
+<ul class="learn">
+<li><b>A · Measuring twice gives the same answer.</b> An atom found <span class="k">|↑⟩</span> is still <span class="k">|↑⟩</span> when you check again straight away. A measurement leaves the atom in the state it reported.</li>
+<li><b>B · Up along z has no definite left or right.</b> Atoms that are surely <span class="k">|↑⟩</span> split 50 : 50 in a sideways magnet. Nothing decides which way each one goes: the outcome is truly random. In the language of quantum mechanics, <span class="k">|↑⟩</span> is an equal mix (a <em>superposition</em>) of right and left: <span class="k">|↑⟩ = (|→⟩ + |←⟩) / √2</span>.</li>
+<li><b>C · Measuring x erases the z result.</b> The first magnet threw away every <span class="k">|↓⟩</span> atom, yet half of the atoms come out <span class="k">|↓⟩</span> at the end. Measuring left or right wiped out the memory of up or down. You cannot know both at once. This is quantum measurement in action: measuring one property disturbs another one.</li>
+</ul>
+<p>Tilt the last magnet by an angle θ from the direction of the one before it, and the share of atoms that go through the + side is cos²(θ/2). At θ = 0 that is 100%, at 90° it is 50%, and at 180° it is 0. Try it in "Build your own".</p>
+<p class="note"><b>Why this matters for quantum computing.</b> An atom's spin has exactly two outcomes, <span class="k">|↑⟩</span> and <span class="k">|↓⟩</span>, and it can also be in mixtures of them. That is all a <strong>qubit</strong> is: rename <span class="k">|↑⟩</span> as <span class="k">|0⟩</span> and <span class="k">|↓⟩</span> as <span class="k">|1⟩</span>. Turning a magnet is the same as choosing a direction on the <a href="research.html#hands-on">Bloch sphere on my Research page</a>. Every simulation that follows builds on this one.</p>
+</main>
+<script src="sg.js" defer></script>
+<footer><div class="bar hint"><span>The faint arrows behind this page are a bath of interacting spins. Move your pointer to line them up; click or tap an empty spot to measure them.</span></div><div class="bar"><span>Manakkumar G. Parmar · PhD student, Harish-Chandra Research Institute · Last updated <time datetime="2026-12">December 2026</time></span><a href="contact.html">Get in touch</a></div></footer>
+<script src="bg.js" defer></script>
+</body></html>
