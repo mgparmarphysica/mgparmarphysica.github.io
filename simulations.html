@@ -27,11 +27,14 @@
 <header class="top"><div class="bar"><a class="brand" href="./">Manakkumar G. Parmar</a><nav aria-label="Pages"><a href="./">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="projects.html">Projects</a><a href="education.html">Education</a><a href="simulations.html" aria-current="page">Simulations</a><a href="contact.html">Contact</a></nav></div></header>
 <main><h1>Simulations</h1>
 <p class="lede">Small experiments you can play with, building up quantum mechanics one step at a time, all the way to quantum information and quantum computing. If you have done Class 12 physics, you already have everything you need.</p>
-<ol class="series" aria-label="Simulations in this series">
-<li><a href="#stern-gerlach"><b>1</b><span>The Stern–Gerlach experiment<small>Atoms that can only point up or down</small></span></a></li>
-</ol>
+<div class="series" role="group" aria-label="Lessons">
+<a href="#stern-gerlach" data-lesson="stern-gerlach"><b>1</b><span>The Stern–Gerlach experiment<small>Atoms that can only point up or down</small></span></a>
+<a href="#pure-mixed" data-lesson="pure-mixed"><b>2</b><span>Pure and mixed states<small>The density matrix, and a game of mystery boxes</small></span></a>
+</div>
 
-<h2 id="stern-gerlach">1. The Stern–Gerlach experiment</h2>
+<section class="lesson" id="stern-gerlach" data-short="The Stern–Gerlach experiment">
+<h2>1. The Stern–Gerlach experiment</h2>
+<div class="step" data-title="One magnet">
 <p>Every atom of silver behaves like a tiny bar magnet. Put a bar magnet in a uniform magnetic field and it only twists. But in a field that is <em>stronger at one end</em> than the other, it also gets pushed: up if its north end points one way, down if it points the other way, and somewhere in between if it is tilted. So a magnet like this acts as a sorting machine: it sorts atoms by which way their tiny magnets point.</p>
 <p>Silver atoms boiled out of a hot oven point every which way, with no preferred direction. So common sense (and classical physics) says the beam should be smeared out into a continuous band. In February 1922, in Frankfurt, Otto Stern and Walther Gerlach tried it. Fire some atoms below and see what they found.</p>
 
@@ -48,7 +51,9 @@
 <p>Nature gives <strong>two spots and nothing in between</strong>. Every single atom lands either in the top spot or in the bottom spot. Make the magnet weaker and the two spots move closer together, but they never melt into a smear. The tiny magnet of a silver atom, measured along the field, can only take two values. We call them <strong>spin up</strong> and <strong>spin down</strong> and write them <span class="k">|↑⟩</span> and <span class="k">|↓⟩</span> (the strange brackets are just labels for "the state of the atom").</p>
 <p>This magnetism comes from the single outermost electron of silver, which carries a built-in amount of angular momentum called <em>spin</em>. In 1922 nobody knew about spin yet; the explanation came a few years later. The lesson stayed: angular momentum is not continuous. It comes in fixed steps, and here there are just two possibilities. That is what <em>quantised</em> means.</p>
 <p class="note"><b>A fun fact.</b> The silver layer on Stern and Gerlach's plate was too thin to see. It showed up only when Stern, who smoked cheap cigars, breathed on it: the sulphur in the smoke turned the silver into black silver sulphide, and the two lines appeared.</p>
+</div>
 
+<div class="step" data-title="Magnets in a row">
 <h3 class="sub">Now chain the magnets together</h3>
 <p>A magnet does not have to point vertically. Turn it sideways and it sorts atoms into <em>right</em> <span class="k">|→⟩</span> and <em>left</em> <span class="k">|←⟩</span> instead. Now put magnets one after another. After each magnet you block one of the two beams and let the other go on to the next magnet. Before you run each classic experiment below, make a guess.</p>
 
@@ -73,8 +78,110 @@
 </ul>
 <p>Tilt the last magnet by an angle θ from the direction of the one before it, and the share of atoms that go through the + side is cos²(θ/2). At θ = 0 that is 100%, at 90° it is 50%, and at 180° it is 0. Try it in "Build your own".</p>
 <p class="note"><b>Why this matters for quantum computing.</b> An atom's spin has exactly two outcomes, <span class="k">|↑⟩</span> and <span class="k">|↓⟩</span>, and it can also be in mixtures of them. That is all a <strong>qubit</strong> is: rename <span class="k">|↑⟩</span> as <span class="k">|0⟩</span> and <span class="k">|↓⟩</span> as <span class="k">|1⟩</span>. Turning a magnet is the same as choosing a direction on the <a href="research.html#hands-on">Bloch sphere on my Research page</a>. Every simulation that follows builds on this one.</p>
+</div>
+</section>
+
+<section class="lesson" id="pure-mixed" data-short="Pure and mixed states">
+<h2>2. Pure and mixed states</h2>
+<div class="step" data-title="Two boxes">
+<p>In lesson 1, atoms that were <span class="k">|↑⟩</span> split 50 : 50 in a sideways magnet. Here is a puzzle built on that. I prepare two boxes of silver atoms in two different ways:</p>
+<ul class="learn">
+<li><b>Box A.</b> Every atom is prepared in exactly the same state, <span class="k">|→⟩ = (|↑⟩ + |↓⟩) / √2</span>. This is a <em>superposition</em> of up and down.</li>
+<li><b>Box B.</b> For each atom I flip a coin. Heads: I put it in <span class="k">|↑⟩</span>. Tails: <span class="k">|↓⟩</span>. Every atom is definitely up or definitely down; I just don't tell you which.</li>
+</ul>
+<p>Both boxes give 50 : 50 in an up/down magnet. So are they really different? Find out. Besides up/down (z) and right/left (x), the magnet can now also point straight at you (y), with outcomes <span class="k">|⊙⟩</span> (towards you) and <span class="k">|⊗⟩</span> (away from you).</p>
+
+<figure class="qfig">
+<figcaption><h3>Experiment: send both boxes through the same magnet</h3><p class="meta">Box A sends atoms along the top beam, box B along the bottom one. Before the magnet, each arrow shows how that atom was prepared. First keep the magnet on up/down, then turn it.</p></figcaption>
+<div class="seg" role="group" aria-label="Magnet direction" id="mx1-dir"><button type="button" data-ax="z" aria-pressed="true">up / down (z)</button><button type="button" data-ax="x" aria-pressed="false">right / left (x)</button><button type="button" data-ax="y" aria-pressed="false">towards / away (y)</button></div>
+<canvas id="mx1" role="img" aria-label="Two beams of atoms, from box A and box B, pass through the same magnet and are counted in two counters each."></canvas>
+<div class="gates"><button type="button" id="mx1-stream" aria-pressed="true">Pause the beams</button><button type="button" id="mx1-many">Fire 500 atoms from each box</button><button type="button" id="mx1-clear">Reset counts</button></div>
+<p id="mx1-res" class="res" aria-live="polite"></p>
+</figure>
+
+<p>With the up/down magnet, the two boxes look exactly alike. Turn the magnet sideways and the difference jumps out: <strong>every</strong> atom from box A goes right, while box B still splits 50 : 50. (Pointing the magnet at you gives 50 : 50 for both again.)</p>
+<p><b>Box A is a pure state.</b> All its atoms are in one and the same quantum state, and there is a direction (here x) in which the result is certain. <b>Box B is a mixed state</b>: a bag of atoms in different states. Not knowing which atom is which is ordinary ignorance, like a coin hidden under a cup, and has nothing quantum about it.</p>
+<p class="note"><b>A superposition is not a mixture.</b> <span class="k">(|↑⟩ + |↓⟩) / √2</span> does not mean "half the atoms are up and half are down". That would be box B, and box B behaves differently.</p>
+</div>
+
+<div class="step" data-title="The density matrix">
+<p>A pure state can always be written as one ket, <span class="k">|ψ⟩ = a|↑⟩ + b|↓⟩</span>. Box B cannot. Every pure state has some direction in which the magnet gives one answer every time, and box B gives 50 : 50 in every direction. So no choice of a and b can describe box B: <strong>a mixed state has no |ψ⟩</strong>. We need a description that works for both. That is the <strong>density matrix</strong>, written ρ (the Greek letter rho).</p>
+
+<h3 class="sub">Kets as columns, bras as rows</h3>
+<p>Write the two basic states as columns of numbers: <span class="k">|↑⟩</span> = <span class="mat col"><span>1</span><span>0</span></span> and <span class="k">|↓⟩</span> = <span class="mat col"><span>0</span><span>1</span></span>. Then <span class="k">|ψ⟩ = a|↑⟩ + b|↓⟩</span> is the column <span class="mat col"><span>a</span><span>b</span></span>. Its partner <span class="k">⟨ψ|</span> (a "bra") is the row <span class="mat row"><span>a*</span><span>b*</span></span>, where * means complex conjugate. A column times a row gives a 2 × 2 matrix:</p>
+<p class="eq"><span class="k">|ψ⟩⟨ψ|</span> = <span class="mat col"><span>a</span><span>b</span></span><span class="mat row"><span>a*</span><span>b*</span></span> = <span class="mat m2"><span>|a|²</span><span>ab*</span><span>ba*</span><span>|b|²</span></span></p>
+
+<h3 class="sub">The definition</h3>
+<p>Suppose a fraction p₁ of the atoms is in state <span class="k">|ψ₁⟩</span>, a fraction p₂ in <span class="k">|ψ₂⟩</span>, and so on, with p₁ + p₂ + … = 1. The density matrix is</p>
+<p class="eq big"><span class="k">ρ = p₁ |ψ₁⟩⟨ψ₁| + p₂ |ψ₂⟩⟨ψ₂| + …</span></p>
+<p>For a pure state there is just one term: <span class="k">ρ = |ψ⟩⟨ψ|</span>. Our two boxes:</p>
+<p class="eq">Box A: <span class="k">ρ = |→⟩⟨→|</span> = ½<span class="mat m2"><span>1</span><span>1</span><span>1</span><span>1</span></span> &nbsp;&nbsp; Box B: <span class="k">ρ = ½|↑⟩⟨↑| + ½|↓⟩⟨↓|</span> = ½<span class="mat m2"><span>1</span><span>0</span><span>0</span><span>1</span></span></p>
+<p>The numbers on the diagonal are the probabilities of up and down. They are the same for both boxes, which is why the up/down magnet could not tell them apart. The off-diagonal numbers record the superposition (they are called <em>coherences</em>). Box A has them; the coin-flip box B has none.</p>
+
+<h3 class="sub">Properties of the density matrix</h3>
+<ol class="props">
+<li><b>Hermitian:</b> <span class="k">ρ† = ρ</span>. The diagonal numbers are real, and the two off-diagonal numbers are complex conjugates of each other.</li>
+<li><b>Trace one:</b> <span class="k">Tr ρ = 1</span>. The diagonal adds up to 1, because the probabilities of all outcomes add up to 1.</li>
+<li><b>Positive:</b> <span class="k">⟨φ|ρ|φ⟩ ≥ 0</span> for every state <span class="k">|φ⟩</span>, so all its eigenvalues are 0 or more. No probability is ever negative.</li>
+<li><b>It predicts every measurement:</b> the probability of finding the atom in <span class="k">|φ⟩</span> is <span class="k">⟨φ|ρ|φ⟩</span>, and the average value of any quantity A is <span class="k">Tr(ρA)</span>.</li>
+<li><b>Purity tells pure from mixed:</b> <span class="k">Tr(ρ²) = 1</span> for a pure state (then <span class="k">ρ² = ρ</span>), and <span class="k">Tr(ρ²) &lt; 1</span> for a mixed state. For one qubit the smallest possible value is ½, reached by <span class="k">ρ = I/2</span>: the <em>maximally mixed</em> state, which gives 50 : 50 in every direction.</li>
+<li><b>Different recipes, same ρ, same physics:</b> half <span class="k">|↑⟩</span> and half <span class="k">|↓⟩</span> gives exactly the same ρ as half <span class="k">|→⟩</span> and half <span class="k">|←⟩</span>. No experiment can tell such recipes apart. Everything you can ever measure is in ρ.</li>
+<li><b>The Bloch ball:</b> every one-qubit density matrix can be written <span class="k">ρ</span> = ½<span class="mat m2"><span>1+z</span><span>x−iy</span><span>x+iy</span><span>1−z</span></span> with x² + y² + z² ≤ 1. The point (x, y, z) sits on the surface of the ball for a pure state and inside it for a mixed state; the centre is the maximally mixed state. Then <span class="k">Tr(ρ²) = (1 + x² + y² + z²) / 2</span>.</li>
+</ol>
+
+<figure class="qfig">
+<figcaption><h3>Build a mixture</h3><p class="meta">Pick two pure states (two points on the surface of the Bloch ball) and how much of each goes into the bag. The red dot is the mixture: it slides along the straight line between them. Drag the ball to turn it.</p></figcaption>
+<div class="mixwrap">
+<canvas id="mx2" role="img" aria-label="Bloch ball showing two pure states on its surface and their mixture as a point on the line between them"></canvas>
+<div class="mixside">
+<div class="field2"><span class="lab">State 1</span><div class="seg kets" id="mx2-a" role="group" aria-label="State 1"></div></div>
+<div class="slider"><label for="mx2-p">Share of state 1 <b id="mx2-pv"></b></label><input type="range" id="mx2-p" min="0" max="1" step="0.05" value="0.5"></div>
+<div class="field2"><span class="lab">State 2</span><div class="seg kets" id="mx2-b" role="group" aria-label="State 2"></div></div>
+<p id="mx2-recipe" class="recipe"></p>
+<p class="eq left"><span class="k">ρ</span> = <span id="mx2-rho"></span></p>
+<p id="mx2-pur" class="res"></p>
+<p id="mx2-verdict" class="meta"></p>
+</div></div>
+<div class="presets" role="group" aria-label="Try these"><button type="button" data-mix="z">½ |↑⟩ + ½ |↓⟩</button><button type="button" data-mix="x">½ |→⟩ + ½ |←⟩</button><button type="button" data-mix="pure">all |→⟩</button><button type="button" data-mix="part">¾ |↑⟩ + ¼ |→⟩</button></div>
+</figure>
+<p>Try the first two buttons: two different recipes, the same point at the centre, the same ρ. Then slide the share to 0 or 1: the dot jumps to the surface and the state becomes pure again.</p>
+</div>
+
+<div class="step" data-title="Mystery boxes">
+<p>In a lab nobody hands you the recipe. And one atom tells you very little: it gives one click, + or −. But with many atoms from the same box you can do this:</p>
+<ol class="props">
+<li>Measure many atoms along x. Work out the average: (number of + minus number of −) ÷ total. It lies between −1 and +1.</li>
+<li>Do the same along y and along z.</li>
+<li>The three averages are the x, y and z of the box's point in the Bloch ball. Add up their squares. Close to 1: the point is on the surface, so the state is <b>pure</b>. Clearly less than 1: it is inside, so the state is <b>mixed</b>.</li>
+</ol>
+<p>This trick is called <em>state tomography</em>. Now it is your turn.</p>
+
+<figure class="qfig">
+<figcaption><h3>Pure or mixed? Five mystery boxes</h3><p class="meta">Each box holds atoms made by a secret recipe. Pick a box, point the magnet and fire atoms. When you have decided, mark each box pure or mixed and check your answers.</p></figcaption>
+<div class="mboxes" id="mx3-boxes"></div>
+<div class="mixwrap">
+<canvas id="mx3" role="img" aria-label="Bloch ball with the magnet direction as a black arrow; your measured estimate appears as a hollow circle once x, y and z have been measured"></canvas>
+<div class="mixside">
+<p class="lab" id="mx3-which"></p>
+<div class="seg" id="mx3-dir" role="group" aria-label="Magnet direction"><button type="button" data-dir="x">x</button><button type="button" data-dir="y">y</button><button type="button" data-dir="z">z</button></div>
+<div class="slider"><label for="mx3-t">Tilt from z <b id="mx3-tv"></b></label><input type="range" id="mx3-t" min="0" max="180" step="5" value="0"></div>
+<div class="slider"><label for="mx3-f">Turn around z <b id="mx3-fv"></b></label><input type="range" id="mx3-f" min="0" max="355" step="5" value="0"></div>
+<div class="gates"><button type="button" id="mx3-fire">Fire 500 atoms</button></div>
+<table class="meas"><thead><tr><th scope="col">Magnet</th><th scope="col">+</th><th scope="col">−</th><th scope="col">Average</th></tr></thead><tbody id="mx3-rows"></tbody></table>
+<p id="mx3-est" class="meta"></p>
+</div></div>
+<div class="gates"><button type="button" id="mx3-check">Check my answers</button><button type="button" id="mx3-new">New boxes</button></div>
+<p id="mx3-score" class="res" aria-live="polite"></p>
+<div id="mx3-reveal" class="recipe"></div>
+</figure>
+
+<p class="note"><b>What to remember.</b> A <b>pure</b> state is one ket <span class="k">|ψ⟩</span>; some magnet direction gives a certain result; its point is on the surface of the Bloch ball and <span class="k">Tr(ρ²) = 1</span>. A <b>mixed</b> state is a statistical mixture with no single ket; no direction gives a certain result; its point is inside the ball and <span class="k">Tr(ρ²) &lt; 1</span>. The density matrix ρ describes both. Mixed states are everywhere in real quantum computers: noise from the surroundings slowly pulls pure qubits inwards, towards the centre of the ball.</p>
+</div>
+</section>
 </main>
+<script src="lessons.js" defer></script>
 <script src="sg.js" defer></script>
+<script src="mix.js" defer></script>
 <footer><div class="bar hint"><span>The faint arrows behind this page are a bath of interacting spins. Move your pointer to line them up; click or tap an empty spot to measure them.</span></div><div class="bar"><span>Manakkumar G. Parmar · PhD student, Harish-Chandra Research Institute · Last updated <time datetime="2026-12">December 2026</time></span><a href="contact.html">Get in touch</a></div></footer>
 <script src="bg.js" defer></script>
 </body></html>

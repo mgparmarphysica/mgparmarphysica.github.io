@@ -239,3 +239,70 @@ h3.sub{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;font-siz
 .learn li{margin:0 0 10px}
 @media(max-width:600px){#sg1{aspect-ratio:1.35/1}#sg2{aspect-ratio:1.2/1}.presets button{flex:1 1 auto}}
 .mag [hidden],.mag[hidden]{display:none}
+
+/* Simulations: one lesson step at a time */
+.series a[aria-current]{border-color:var(--accent);background:var(--band);box-shadow:inset 3px 0 0 var(--accent)}
+.lesson>h2{border-top:0;padding-top:0;margin-top:28px}
+.stepbar{list-style:none;padding:0;margin:4px 0 22px;display:flex;flex-wrap:wrap;gap:8px}
+.stepbar button{font:inherit;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 6px;border:1px solid var(--rule);border-radius:99px;background:#fff;color:var(--soft);cursor:pointer}
+.stepbar button b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--band);color:var(--accent);font:600 14px "Space Grotesk",sans-serif}
+.stepbar button:hover{border-color:var(--accent);color:var(--ink)}
+.stepbar button[aria-current]{border-color:var(--accent);color:var(--ink);font-weight:600}
+.stepbar button[aria-current] b,.stepbar button.done b{background:var(--accent);color:#fff}
+.stepbar button:focus-visible,.lessonnav button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lessonnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:34px;padding-top:20px;border-top:1px solid var(--rule)}
+.lessonnav button{font:inherit;font-size:16px;font-weight:500;min-height:48px;padding:10px 20px;border:0;border-radius:8px;cursor:pointer;background:var(--accent);color:#fff}
+.lessonnav button:hover{background:var(--red-dark)}
+.lessonnav .back{background:#fff;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.lessonnav .back:hover{background:var(--band);color:var(--accent)}
+.lessonnav .next{margin-inline-start:auto}
+.lessonnav .end{margin:0 0 0 auto;align-self:center}
+@media(max-width:640px){.lessonnav button{flex:1 1 100%}.lessonnav .next{order:-1}.stepbar button{font-size:14px}}
+
+/* Matrices and equations */
+.eq{margin:14px 0;text-align:center;font-size:17px;line-height:2.4;overflow-x:auto}
+.eq.big{font-size:20px}
+.eq.left{text-align:start;margin:8px 0}
+.mat{display:inline-grid;vertical-align:middle;gap:0 14px;padding:2px 9px;margin:0 3px;position:relative;font-family:"STIX Two Text","Times New Roman",serif;font-style:normal;line-height:1.45;font-variant-numeric:tabular-nums;text-align:center}
+.mat::before,.mat::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:1.5px solid var(--ink)}
+.mat::before{left:0;border-right:0;border-radius:4px 0 0 4px}
+.mat::after{right:0;border-left:0;border-radius:0 4px 4px 0}
+.mat.m2,.mat.row{grid-template-columns:auto auto}
+.mat.col{grid-template-columns:auto}
+.props{padding-inline-start:22px}
+.props li{margin:0 0 12px}
+.props .mat{line-height:1.35}
+
+/* Lesson 2 figures */
+#mx1{width:100%;aspect-ratio:2.2/1;display:block;margin-top:6px}
+.mixwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,3vw,28px);align-items:start}
+#mx2,#mx3{width:100%;aspect-ratio:1/1;display:block;touch-action:pan-y;cursor:grab}
+#mx2:active,#mx3:active{cursor:grabbing}
+.mixside .lab,.field2 .lab{font-size:14px;color:var(--soft);margin:0}
+.field2{margin:4px 0 8px}
+.field2 .seg{margin-top:4px}
+.seg.kets button{min-width:48px;font-size:17px;padding:6px 10px}
+.recipe{margin:10px 0 4px;font-size:15.5px}
+.recipe .mat{margin:4px}
+.mixside .res{font-size:15px}
+.mboxes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:4px 0 16px}
+.mbox{border:1px solid var(--rule);border-radius:10px;padding:6px;background:#fff;display:grid;gap:4px;align-content:start}
+.mbox.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.mbox .pick{font:600 16px "Space Grotesk",sans-serif;min-height:44px;border:0;border-radius:7px;background:var(--band);color:var(--ink);cursor:pointer;padding:4px}
+.mbox .pick small{display:block;font:400 12px "IBM Plex Sans",sans-serif;color:var(--soft)}
+.mbox.on .pick{background:var(--accent);color:#fff}
+.mbox.on .pick small{color:#fff}
+.mbox .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0}
+.mbox .seg button{font-size:13px;padding:4px 2px;min-height:36px}
+.mbox .seg button:disabled{cursor:default}
+.mbox .mark{margin:0;font-size:13.5px;font-weight:600;text-align:center;min-height:1.2em}
+.mbox.right .mark{color:#1d6b3a}
+.mbox.wrong .mark{color:var(--accent)}
+.meas{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:14.5px;font-variant-numeric:tabular-nums}
+.meas th,.meas td{padding:5px 6px;border-bottom:1px solid var(--rule);text-align:right}
+.meas th:first-child,.meas td:first-child{text-align:left}
+.meas td[colspan]{text-align:left}
+@media(max-width:760px){.mixwrap{grid-template-columns:minmax(0,1fr)}#mx2,#mx3{max-width:380px;justify-self:center}}
+@media(max-width:600px){#mx1{aspect-ratio:1.25/1}.mboxes{grid-template-columns:repeat(3,minmax(0,1fr))}.eq.big{font-size:18px}}
+@media(max-width:380px){.mboxes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.series{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
