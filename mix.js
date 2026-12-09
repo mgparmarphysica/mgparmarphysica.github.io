@@ -1,4 +1,4 @@
-/* Lesson 2 (Simulations page): pure and mixed states.
+/* Lesson 2 (Learn Quantum page): pure and mixed states.
    1. Two boxes through one magnet: box A all |→⟩ (pure), box B a coin flip between |↑⟩ and |↓⟩ (mixed)
    2. Build a mixture: blend two pure states, show ρ, Tr ρ² and the point in the Bloch ball
    3. Mystery boxes: measure along any direction, estimate the Bloch vector, label pure or mixed

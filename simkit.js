@@ -1,9 +1,9 @@
-/* Shared toolkit for the lessons on the Simulations page (window.SimKit).
+/* Shared toolkit for the lessons on the Learn Quantum page (window.SimKit).
    New lessons should use this instead of copying helpers:
      sizer(canvas, redraw)       crisp canvas that redraws on resize (and when its step is shown)
      visible(el)                 {on} flag: is the element on screen (pause animations when not)
      press(buttons, active)      set aria-pressed on a button group
-     blochBall(canvas, {small})  a Bloch ball you can drag to turn; .set(() => items) draws
+     blochBall(canvas, {small, kets})  a Bloch ball you can drag to turn (kets: 6 axis labels, z+ z− x+ x− y+ y−); .set(() => items) draws
                                  items: {t:'arrow', v, col, w, a} {t:'dot', v, col, r, hollow} {t:'seg', a, b, col}
      rhoHTML(r)                  2×2 density matrix of Bloch vector r as an HTML matrix
      purity(r), entropy(r)       Tr(ρ²) and von Neumann entropy (bits) for a qubit
@@ -60,9 +60,10 @@ window.SimKit = (() => {
       if (!opt.small) curve(s => [0, Math.sin(s * T), Math.cos(s * T)], 100, C.RED, .22, .1);
       for (const ax of [[1, 0, 0], [0, 1, 0], [0, 0, 1]]) curve(s => ax.map(c => c * (2 * s - 1)), 2, C.SOFT, .55, .3);
       const fs = clamp(R * .13, opt.small ? 11 : 13, 19);
-      label([0, 0, 1.24], '|↑⟩', C.INK, fs); label([0, 0, -1.24], '|↓⟩', C.INK, fs);
-      if (!opt.small) { label([1.27, 0, 0], '|→⟩', C.SOFT, fs * .9); label([-1.27, 0, 0], '|←⟩', C.SOFT, fs * .9); label([0, 1.27, 0], '|⊙⟩', C.SOFT, fs * .9); label([0, -1.27, 0], '|⊗⟩', C.SOFT, fs * .9); }
-      else label([1.3, 0, 0], '|→⟩', C.SOFT, fs * .9);
+      const L = opt.kets || ['|↑⟩', '|↓⟩', '|→⟩', '|←⟩', '|⊙⟩', '|⊗⟩'];
+      label([0, 0, 1.24], L[0], C.INK, fs); label([0, 0, -1.24], L[1], C.INK, fs);
+      if (!opt.small) { label([1.27, 0, 0], L[2], C.SOFT, fs * .9); label([-1.27, 0, 0], L[3], C.SOFT, fs * .9); label([0, 1.27, 0], L[4], C.SOFT, fs * .9); label([0, -1.27, 0], L[5], C.SOFT, fs * .9); }
+      else label([1.3, 0, 0], L[2], C.SOFT, fs * .9);
       const o = P([0, 0, 0]);
       for (const it of items()) {
         if (it.t === 'seg') { const a = P(it.a), b = P(it.b); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.strokeStyle = it.col; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]); ctx.stroke(); ctx.setLineDash([]); }

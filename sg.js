@@ -1,4 +1,4 @@
-/* Stern–Gerlach simulations for the Simulations page:
+/* Stern–Gerlach simulations for the Learn Quantum page:
    1. One magnet: classical prediction (continuous band) vs nature (two spots)
    2. Magnets in a row (Sakurai's sequential Stern–Gerlach experiments), with "guess first" presets
    Spin state is tracked as a unit Bloch vector r. A magnet measuring along n gives + with probability (1 + r·n)/2,

@@ -1,4 +1,4 @@
-/* Lesson 3 (Simulations page): entangled pairs. Needs simkit.js.
+/* Lesson 3 (Learn Quantum page): entangled pairs. Needs simkit.js.
    1. Entangling bench: pulses H, CNOT, X on two qubits; the state, each atom on its own, and joint measurements
    2. Entangled source (|↑↑⟩ + |↓↓⟩)/√2 vs coin-flip source (|↑↑⟩ or |↓↓⟩): agreement in z and in x
    3. Two ways into the Bloch ball: noise vs entangling with a partner; mixed vs maximally mixed; quick check

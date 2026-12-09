@@ -1,4 +1,4 @@
-/* Simulations page: lesson sidebar + one step at a time.
+/* Learn Quantum page: lesson sidebar + one step at a time.
 
    TO ADD A LESSON: add a <section class="lesson"> inside .simmain with
      id            the link name, e.g. "bell-test" (gives #bell-test, #bell-test-2, ...)
